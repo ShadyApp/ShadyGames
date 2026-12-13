@@ -101,8 +101,8 @@ export const games: Game[] = [
     },
     genre: { fr: 'Gestion sportive, esport', en: 'Sports management, esports' },
     engine: 'Godot 4',
-    platforms: { fr: 'PC', en: 'PC' },
-    status: { fr: 'En développement', en: 'In development' },
+    platforms: { fr: 'PC (itch.io)', en: 'PC (itch.io)' },
+    status: { fr: 'Gratuit sur itch.io', en: 'Free on itch.io' },
     features: {
       fr: [
         { title: 'Plusieurs disciplines', text: 'MOBA, FPS et jeux de combat, chacun avec ses règles et ses stars.' },
@@ -145,7 +145,7 @@ export const games: Game[] = [
     genre: { fr: 'RPG d’action, pixel art', en: 'Action RPG, pixel art' },
     engine: 'Godot 4',
     platforms: { fr: 'PC Windows (itch.io)', en: 'Windows PC (itch.io)' },
-    status: { fr: 'Démo de l’acte I en préparation', en: 'Act I demo in the works' },
+    status: { fr: 'Démo bientôt sur itch.io', en: 'Demo coming soon to itch.io' },
     features: {
       fr: [
         { title: 'Pixel art et low poly', text: 'Des personnages en pixel art dans un monde 3D low poly, caméra qui pivote par crans.' },

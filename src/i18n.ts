@@ -36,7 +36,7 @@ export const ui = {
     'studio.kicker': 'Le studio',
     'studio.text':
       "Shady Games, c'est un studio indépendant français. Une ville romaine à bâtir, une équipe esport à mener au sommet, une troupe de mercenaires née des cendres d'un village : chaque jeu a son univers, mais tous partagent la même envie, faire des jeux qu'on a envie de relancer.",
-    'studio.stat1': 'jeux en développement',
+    'studio.stat1': 'jeux, dont un déjà jouable',
     'studio.stat2': 'moteurs : Unreal et Godot',
     'studio.stat3': 'langues sur ce site',
     'intro.kicker': 'Intro du studio',
@@ -88,7 +88,7 @@ export const ui = {
     'studio.kicker': 'The studio',
     'studio.text':
       'Shady Games is an independent studio from France. A Roman city to build, an esports team to lead to the top, a band of mercenaries born from the ashes of a village: each game has its own world, but they all share the same goal, making games you want to play one more time.',
-    'studio.stat1': 'games in development',
+    'studio.stat1': 'games, one already playable',
     'studio.stat2': 'engines: Unreal and Godot',
     'studio.stat3': 'languages on this site',
     'intro.kicker': 'Studio intro',
