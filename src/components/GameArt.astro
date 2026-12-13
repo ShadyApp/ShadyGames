@@ -1,0 +1,119 @@
+---
+/**
+ * Illustrations animées qui tiennent la place des visuels d'un jeu
+ * tant que ses vraies images ne sont pas déposées dans public/images/<slug>/.
+ * Les calques marqués data-depth bougent en parallaxe avec la souris.
+ */
+interface Props { art: 'aedilis' | 'esport'; class?: string }
+const { art, class: cls = '' } = Astro.props;
+const arches = Array.from({ length: 9 }, (_, i) => i);
+const cols = Array.from({ length: 8 }, (_, i) => i);
+const crowd = Array.from({ length: 34 }, (_, i) => i);
+---
+{art === 'aedilis' && (
+  <svg class={`art ${cls}`} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aedilis">
+    <defs>
+      <linearGradient id="ae-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b0f16" />
+        <stop offset="0.45" stop-color="#6b2a1c" />
+        <stop offset="0.75" stop-color="#e07a2e" />
+        <stop offset="1" stop-color="#f6c26b" />
+      </linearGradient>
+      <radialGradient id="ae-sun" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff3cf" />
+        <stop offset="0.4" stop-color="#ffd27a" />
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#ae-sky)" />
+    <g data-depth="0.15"><circle class="art__sun" cx="1040" cy="560" r="260" fill="url(#ae-sun)" /></g>
+    <g data-depth="0.3" fill="#8a3a22" opacity="0.7">
+      <path d="M0 640 Q200 560 420 610 T860 590 T1300 600 T1600 580 V900 H0 Z" />
+    </g>
+    <g data-depth="0.5" fill="#4a1c14">
+      <!-- Colisée -->
+      <path d="M760 700 V520 Q1000 470 1240 520 V700 Z" />
+      {arches.map((i) => <rect x={790 + i * 50} y="560" width="26" height="40" rx="13" fill="#d9572b" opacity="0.55" />)}
+      {arches.map((i) => <rect x={790 + i * 50} y="620" width="26" height="40" rx="13" fill="#d9572b" opacity="0.45" />)}
+      <!-- Temple -->
+      <path d="M220 700 V560 H520 V700 Z M200 560 L370 480 L540 560 Z" />
+      {cols.map((i) => <rect x={236 + i * 37} y="570" width="14" height="130" fill="#8a3a22" />)}
+    </g>
+    <g data-depth="0.8" fill="#1d0b0a">
+      <path d="M0 760 H1600 V900 H0 Z" />
+      <!-- Cyprès -->
+      <path d="M120 760 Q140 600 160 760 Z M170 760 Q186 640 202 760 Z M1380 760 Q1402 580 1424 760 Z M1430 760 Q1446 650 1462 760 Z" />
+      <!-- Aqueduc -->
+      <path d="M560 760 V690 H760 V760 H740 Q740 720 712 720 Q684 720 684 760 H660 Q660 720 632 720 Q604 720 604 760 Z" />
+    </g>
+    <g class="art__birds" data-depth="0.25" fill="none" stroke="#2a120d" stroke-width="3" stroke-linecap="round">
+      <path d="M600 300 q14 -12 28 0 q14 -12 28 0" />
+      <path d="M680 260 q10 -9 20 0 q10 -9 20 0" />
+      <path d="M560 250 q8 -7 16 0 q8 -7 16 0" />
+    </g>
+  </svg>
+)}
+{art === 'esport' && (
+  <svg class={`art ${cls}`} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esport Manager">
+    <defs>
+      <linearGradient id="em-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#05070f" />
+        <stop offset="1" stop-color="#0b1630" />
+      </linearGradient>
+      <linearGradient id="em-beam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3cc8ff" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#3cc8ff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="em-beam2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff4a6b" stop-opacity="0.5" />
+        <stop offset="1" stop-color="#ff4a6b" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#em-bg)" />
+    <g class="art__beams" data-depth="0.15">
+      <path class="beam beam--1" d="M300 0 L420 0 L700 900 L80 900 Z" fill="url(#em-beam)" />
+      <path class="beam beam--2" d="M1180 0 L1300 0 L1520 900 L900 900 Z" fill="url(#em-beam2)" />
+    </g>
+    <g data-depth="0.35">
+      <!-- Écran géant -->
+      <rect x="520" y="170" width="560" height="320" rx="14" fill="#0a1124" stroke="#3cc8ff" stroke-width="3" />
+      <text x="800" y="360" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="900" font-size="120" fill="#f3f1f7">VS</text>
+      <rect x="560" y="210" width="150" height="16" rx="8" fill="#3cc8ff" />
+      <rect x="890" y="210" width="150" height="16" rx="8" fill="#ff4a6b" />
+      <rect class="art__bar art__bar--l" x="560" y="440" width="200" height="10" rx="5" fill="#3cc8ff" />
+      <rect class="art__bar art__bar--r" x="840" y="440" width="200" height="10" rx="5" fill="#ff4a6b" />
+    </g>
+    <g data-depth="0.55" stroke="#3cc8ff" stroke-opacity="0.35" fill="none" stroke-width="2">
+      <!-- Sol en perspective -->
+      {Array.from({ length: 13 }, (_, i) => <path d={`M800 560 L${-400 + i * 200} 900`} />)}
+      {Array.from({ length: 6 }, (_, i) => <path d={`M0 ${590 + i * i * 9} H1600`} />)}
+    </g>
+    <g data-depth="0.55">
+      <rect x="430" y="540" width="300" height="40" rx="6" fill="#0d1a36" stroke="#3cc8ff" stroke-width="2" />
+      <rect x="870" y="540" width="300" height="40" rx="6" fill="#200d1c" stroke="#ff4a6b" stroke-width="2" />
+    </g>
+    <g data-depth="0.9" fill="#02030a">
+      {crowd.map((i) => (
+        <g transform={`translate(${i * 48 - 10} ${790 + ((i * 37) % 3) * 14})`}>
+          <circle cx="24" cy="0" r="20" />
+          <rect x="0" y="16" width="48" height="120" rx="20" />
+        </g>
+      ))}
+    </g>
+  </svg>
+)}
+<style>
+  .art { width: 100%; height: 100%; display: block; }
+  .art__sun { transform-box: fill-box; transform-origin: center; animation: sun 7s ease-in-out infinite alternate; }
+  @keyframes sun { to { transform: scale(1.08); opacity: 0.85; } }
+  .art__birds { animation: birds 18s linear infinite; }
+  @keyframes birds { from { transform: translate(-200px, 20px); } to { transform: translate(900px, -60px); } }
+  .beam { transform-box: fill-box; transform-origin: 50% 0; }
+  .beam--1 { animation: sway 6s ease-in-out infinite alternate; }
+  .beam--2 { animation: sway 7s ease-in-out infinite alternate-reverse; }
+  @keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  .art__bar { transform-box: fill-box; animation: bar 3.2s ease-in-out infinite alternate; }
+  .art__bar--l { transform-origin: 0 50%; }
+  .art__bar--r { transform-origin: 100% 50%; animation-delay: -1.6s; }
+  @keyframes bar { from { transform: scaleX(0.25); } to { transform: scaleX(1); } }
+</style>

@@ -1,0 +1,72 @@
+---
+import '@fontsource/unbounded/400.css';
+import '@fontsource/unbounded/700.css';
+import '@fontsource/unbounded/800.css';
+import '@fontsource/unbounded/900.css';
+import '@fontsource-variable/inter';
+import 'lenis/dist/lenis.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
+import { useT, url, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alt: string; // la même page dans l'autre langue
+  image?: string;
+  theme?: Record<string, string>; // surcharge des couleurs (pages de jeu)
+  preloader?: boolean;
+}
+const { lang, title, description, alt, image = '/og.jpg', theme, preloader = false } = Astro.props;
+const t = useT(lang);
+const fullTitle = title ? `${title} · Shady Games` : 'Shady Games, studio de jeux vidéo indépendant';
+const desc = description ?? t('meta.description');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = new URL(alt, Astro.site);
+const ogImage = new URL(url(image), Astro.site);
+const style = theme ? Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';') : undefined;
+---
+<!doctype html>
+<html lang={lang} style={style}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={lang === 'fr' ? 'en' : 'fr'} href={altUrl} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#07060b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shady Games" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('a11y.skip')}</a>
+    {preloader && <Preloader />}
+    <div class="progress" data-progress></div>
+    <Nav lang={lang} alt={alt} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} alt={alt} />
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true" data-cursor>
+      <div class="cursor__ring"><span class="cursor__label" data-cursor-label></span></div>
+      <div class="cursor__dot"></div>
+    </div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

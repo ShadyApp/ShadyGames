@@ -1,0 +1,90 @@
+---
+import Logo from './Logo.astro';
+import { home, devlogPath, gamePath, useT, type Lang } from '../i18n';
+import { games } from '../data/games';
+
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const t = useT(lang);
+const h = home(lang);
+const links = [
+  { href: `${h}#jeux`, label: t('nav.games') },
+  { href: `${h}#studio`, label: t('nav.studio') },
+  { href: devlogPath(lang), label: t('nav.devlog') },
+];
+---
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <Logo href={h} label="Shady Games" />
+    <nav class="nav__links" aria-label="Navigation">
+      {links.map((l) => (
+        <a href={l.href} class="nav__link" data-hover>
+          <span data-text={l.label}>{l.label}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="nav__right">
+      <a class="nav__lang" href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} aria-label={t('lang.switch')} data-hover>
+        <span class:list={{ on: lang === 'fr' }}>FR</span><i>/</i><span class:list={{ on: lang === 'en' }}>EN</span>
+      </a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="sr">{t('nav.menu')}</span>
+        <i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__bg"></div>
+  <nav class="menu__inner wrap" aria-label="Menu">
+    <ul>
+      {links.map((l, i) => (
+        <li><a href={l.href} data-menu-link><small>0{i + 1}</small>{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="menu__games">
+      {games.map((g) => (
+        <a href={gamePath(lang, g.slug)} data-menu-link style={`--c:${g.accent}`}>{g.title[lang]}</a>
+      ))}
+    </div>
+  </nav>
+</div>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 100; padding: 18px var(--pad); transition: transform 0.6s var(--ease), background 0.4s, backdrop-filter 0.4s; }
+  .nav.is-scrolled { background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .nav.is-hidden { transform: translateY(-110%); }
+  .nav__inner { max-width: var(--max); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav__links { display: flex; gap: 6px; padding: 6px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 70%, transparent); }
+  .nav__link { position: relative; display: block; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; overflow: hidden; }
+  .nav__link span { display: block; position: relative; transition: transform 0.5s var(--ease); }
+  .nav__link span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--accent); padding-top: 10px; }
+  .nav__link:hover span { transform: translateY(calc(-100% - 10px)); }
+  .nav__right { display: flex; align-items: center; gap: 14px; }
+  .nav__lang { display: flex; align-items: center; gap: 6px; font: 600 13px/1 var(--font-body); letter-spacing: 0.1em; padding: 12px 6px; color: var(--muted); }
+  .nav__lang i { font-style: normal; opacity: 0.4; }
+  .nav__lang .on { color: var(--text); }
+  .nav__burger { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); position: relative; z-index: 2; }
+  .nav__burger i { position: absolute; left: 14px; right: 14px; height: 1.5px; background: var(--text); transition: transform 0.5s var(--ease), top 0.5s var(--ease); }
+  .nav__burger i:first-of-type { top: 19px; }
+  .nav__burger i:last-of-type { top: 27px; }
+  .nav__burger[aria-expanded='true'] i:first-of-type { top: 23px; transform: rotate(45deg); }
+  .nav__burger[aria-expanded='true'] i:last-of-type { top: 23px; transform: rotate(-45deg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .menu { position: fixed; inset: 0; z-index: 99; display: flex; align-items: center; }
+  .menu[hidden] { display: none; }
+  .menu__bg { position: absolute; inset: 0; background: var(--bg-2); clip-path: circle(0% at calc(100% - 48px) 42px); }
+  .menu__inner { position: relative; display: grid; gap: 48px; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .menu ul a { display: flex; align-items: baseline; gap: 16px; font: 800 clamp(44px, 12vw, 80px)/1.05 var(--font-display); }
+  .menu ul small { font: 500 13px/1 var(--font-body); color: var(--accent); }
+  .menu__games { display: flex; flex-wrap: wrap; gap: 10px; }
+  .menu__games a { padding: 12px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: var(--c); font-weight: 600; font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .nav__links { display: none; }
+    .nav__burger { display: block; }
+  }
+</style>

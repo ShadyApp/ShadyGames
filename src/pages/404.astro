@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Glasses from '../components/Glasses.astro';
+import { home } from '../i18n';
+---
+<Base lang="fr" alt={home('en')} title="404">
+  <section class="nf wrap">
+    <Glasses id="nf-g" class="nf__g" />
+    <h1 class="title-xl">404</h1>
+    <p class="muted">Cette page s'est fait la malle. · This page went shady.</p>
+    <a class="btn btn--solid" href={home('fr')} data-magnetic>Accueil · Home</a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 90svh; display: grid; place-content: center; justify-items: center; gap: 24px; text-align: center; padding-top: 120px; }
+  .nf :global(.nf__g) { width: 180px; color: var(--accent); filter: drop-shadow(0 0 20px var(--accent)); animation: wob 3s ease-in-out infinite; }
+  @keyframes wob { 50% { transform: rotate(-8deg) translateY(-10px); } }
+</style>

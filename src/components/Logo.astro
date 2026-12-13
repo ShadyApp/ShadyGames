@@ -1,0 +1,18 @@
+---
+import Glasses from './Glasses.astro';
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<a class="logo" href={href} aria-label={label} data-magnetic>
+  <Glasses id="logo-g" class="logo__glasses" />
+  <span class="logo__word"><b>SHADY</b><span>GAMES</span></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--text); }
+  .logo :global(.logo__glasses) { width: 46px; height: auto; color: var(--accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 60%, transparent)); }
+  .logo__word { display: flex; flex-direction: column; line-height: 1; font-family: var(--font-display); }
+  .logo__word b { font-weight: 900; font-size: 17px; letter-spacing: 0.04em; }
+  .logo__word span { font-weight: 400; font-size: 8.5px; letter-spacing: 0.62em; color: var(--accent-2); margin-top: 3px; }
+  .logo:hover :global(.glasses__shine) { animation: shine 0.9s var(--ease); }
+  @keyframes shine { to { transform: translateX(300px) skewX(-20deg); } }
+</style>

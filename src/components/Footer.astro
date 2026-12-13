@@ -1,0 +1,67 @@
+---
+import Glasses from './Glasses.astro';
+import { home, devlogPath, gamePath, useT, type Lang } from '../i18n';
+import { games } from '../data/games';
+import { activeSocials, site } from '../data/site';
+
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <Glasses id="foot-g" class="footer__glasses" />
+      <p class="footer__tag">{t('footer.tagline')}</p>
+      {site.email && <a class="footer__mail" href={`mailto:${site.email}`} data-hover>{site.email}</a>}
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <p class="footer__h">{t('nav.games')}</p>
+        {games.map((g) => <a href={gamePath(lang, g.slug)} data-hover>{g.title[lang]}</a>)}
+      </div>
+      <div>
+        <p class="footer__h">Studio</p>
+        <a href={`${home(lang)}#studio`} data-hover>{t('nav.studio')}</a>
+        <a href={devlogPath(lang)} data-hover>{t('nav.devlog')}</a>
+        <a href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} data-hover>{t('lang.switch')}</a>
+      </div>
+      {activeSocials.length > 0 && (
+        <div>
+          <p class="footer__h">Social</p>
+          {activeSocials.map((s) => <a href={s.href} target="_blank" rel="noopener" data-hover>{s.label}</a>)}
+        </div>
+      )}
+    </nav>
+  </div>
+  <div class="footer__giant" aria-hidden="true" data-footer-giant>
+    <span>SHADY</span><span>GAMES</span>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© {year} Shady Games</span>
+    <span>{t('footer.made')}</span>
+    <button type="button" data-to-top data-hover>{t('footer.top')} ↑</button>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; border-top: 1px solid var(--line); padding-top: clamp(64px, 9vw, 120px); overflow: hidden; background: radial-gradient(ellipse 80% 60% at 50% 110%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+  .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; }
+  .footer__brand { max-width: 380px; display: grid; gap: 20px; }
+  .footer__brand :global(.footer__glasses) { width: 92px; color: var(--accent); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  .footer__tag { font: 600 22px/1.3 var(--font-display); }
+  .footer__mail { color: var(--accent-2); font-weight: 600; }
+  .footer__cols { display: flex; flex-wrap: wrap; gap: clamp(40px, 7vw, 110px); }
+  .footer__cols div { display: grid; gap: 10px; align-content: start; }
+  .footer__cols a { color: var(--muted); transition: color 0.3s; }
+  .footer__cols a:hover { color: var(--text); }
+  .footer__h { font: 600 12px/1 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .footer__giant { display: flex; justify-content: center; gap: 0.18em; margin-top: clamp(64px, 8vw, 120px); font: 900 clamp(44px, 8.2vw, 200px)/0.8 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+  .footer__giant span { color: color-mix(in srgb, var(--text) 7%, transparent); }
+  .footer__giant span:last-child { color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, transparent), transparent 95%); -webkit-background-clip: text; background-clip: text; }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 28px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; }
+  .footer__bottom button { color: var(--muted); }
+  .footer__bottom button:hover { color: var(--text); }
+  @media (max-width: 700px) { .footer__giant { flex-direction: column; align-items: center; font-size: 17vw; } }
+</style>

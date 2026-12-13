@@ -1,0 +1,31 @@
+---
+import Glasses from './Glasses.astro';
+---
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader__panel preloader__panel--top"></div>
+  <div class="preloader__panel preloader__panel--bottom"></div>
+  <div class="preloader__center">
+    <Glasses id="pre-g" stroke class="preloader__glasses" />
+    <p class="preloader__word">{'SHADY'.split('').map((c) => <span>{c}</span>)}</p>
+  </div>
+  <p class="preloader__count"><span data-preloader-count>0</span>%</p>
+</div>
+<script is:inline>
+  // Le préchargement ne se joue qu'une fois par visite.
+  if (sessionStorage.getItem('sg-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('no-preloader');
+  }
+</script>
+<style>
+  .preloader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; pointer-events: none; }
+  :global(html.no-preloader) .preloader, :global(html:not(.js)) .preloader { display: none; }
+  .preloader__panel { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--bg); }
+  .preloader__panel--top { top: 0; }
+  .preloader__panel--bottom { bottom: 0; }
+  .preloader__center { position: relative; display: grid; justify-items: center; gap: 18px; }
+  .preloader__center :global(.preloader__glasses) { width: min(220px, 50vw); color: var(--accent); filter: drop-shadow(0 0 14px var(--accent)); }
+  .preloader__center :global(.glasses__frame) { stroke-dasharray: 700; stroke-dashoffset: 700; }
+  .preloader__word { display: flex; font: 900 clamp(40px, 8vw, 72px)/1 var(--font-display); letter-spacing: 0.06em; overflow: hidden; }
+  .preloader__word span { display: inline-block; transform: translateY(110%); }
+  .preloader__count { position: absolute; right: var(--pad); bottom: 28px; font: 800 clamp(40px, 7vw, 96px)/1 var(--font-display); color: var(--line); font-variant-numeric: tabular-nums; }
+</style>

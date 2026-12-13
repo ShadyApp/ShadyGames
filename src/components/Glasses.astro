@@ -1,0 +1,29 @@
+---
+/** Les lunettes de l'intro, dessinées en vecteur. */
+interface Props { class?: string; stroke?: boolean; id?: string }
+const { class: cls = '', stroke = false, id = 'g' } = Astro.props;
+---
+<svg class={`glasses ${cls}`} viewBox="0 0 200 72" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id={`${id}-shine`} x1="0" x2="1" y1="0" y2="0.4">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id={`${id}-lens`}>
+      <path d="M6 14 H92 L86 50 Q83 64 68 64 H32 Q16 64 13 50 Z M108 14 H194 L187 50 Q184 64 168 64 H132 Q117 64 114 50 Z" />
+    </clipPath>
+  </defs>
+  <path
+    class="glasses__frame"
+    d="M6 14 H92 L86 50 Q83 64 68 64 H32 Q16 64 13 50 Z M108 14 H194 L187 50 Q184 64 168 64 H132 Q117 64 114 50 Z M92 16 Q100 10 108 16"
+    stroke={stroke ? 'currentColor' : 'none'}
+    stroke-width={stroke ? 3 : 0}
+    stroke-linejoin="round"
+    fill={stroke ? 'none' : 'currentColor'}
+  />
+  {!stroke && <path d="M92 16 Q100 10 108 16" stroke="currentColor" stroke-width="5" fill="none" />}
+  <g clip-path={`url(#${id}-lens)`}>
+    <rect class="glasses__shine" x="-80" y="0" width="60" height="72" fill={`url(#${id}-shine)`} transform="skewX(-20)" />
+  </g>
+</svg>

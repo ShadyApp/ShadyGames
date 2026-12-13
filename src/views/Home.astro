@@ -1,0 +1,235 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import HeroCanvas from '../components/HeroCanvas.astro';
+import Glasses from '../components/Glasses.astro';
+import GameArt from '../components/GameArt.astro';
+import PostCard from '../components/PostCard.astro';
+import { games } from '../data/games';
+import { getPosts } from '../data/devlog';
+import { devlogPath, gamePath, home, url, useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const posts = (await getPosts(lang)).slice(0, 3);
+const alt = home(lang === 'fr' ? 'en' : 'fr');
+
+// Les intros du studio n'apparaissent que si leurs vidéos sont déposées dans public/videos/intros/
+const intros = [
+  { file: 'vendeur', label: { fr: 'Le vendeur', en: 'The dealer' } },
+  { file: 'lunettes', label: { fr: 'Les lunettes', en: 'The shades' } },
+].filter((i) => fs.existsSync(path.join(process.cwd(), 'public/videos/intros', `${i.file}.mp4`)));
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base lang={lang} alt={alt} preloader>
+  <!-- ===== Haut de page ===== -->
+  <section class="hero" data-hero>
+    <HeroCanvas />
+    <div class="hero__inner wrap">
+      <p class="kicker" data-hero-fade>{t('hero.kicker')}</p>
+      <h1 class="hero__title" data-hero-title aria-label="Shady Games">
+        <span class="hero__glasses" data-hero-glasses aria-hidden="true"><Glasses id="hero-g" /></span>
+        <span class="hero__row" aria-hidden="true">
+          {'SHADY'.split('').map((c) => <span class="hero__clip"><span class="hero__l" data-hero-letter>{c}</span></span>)}
+        </span>
+        <span class="hero__row hero__row--2" aria-hidden="true">
+          {'GAMES'.split('').map((c) => <span class="hero__clip"><span class="hero__l" data-hero-letter>{c}</span></span>)}
+        </span>
+      </h1>
+      <div class="hero__bottom">
+        <p class="hero__line" data-hero-fade>{t('hero.line')}</p>
+        <a class="btn btn--solid" href="#jeux" data-hero-fade data-magnetic>{t('hero.cta')}<Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+    <div class="hero__scroll" data-hero-fade aria-hidden="true"><span>{t('hero.scroll')}</span><i></i></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="marquee" style="--speed: 40s">
+      {[0, 1].map(() => (
+        <div class="marquee__track">
+          {games.map((g) => (<><span style={`color:${g.accent}`}>{g.title[lang]}</span><Glasses id={`tk-${g.slug}`} class="ticker__g" /></>))}
+          {games.map((g) => (<><span style={`color:${g.accent}`}>{g.title[lang]}</span><Glasses id={`tk2-${g.slug}`} class="ticker__g" /></>))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ===== Les jeux ===== -->
+  <section class="games" id="jeux" data-hscroll>
+    <div class="games__track" data-hscroll-track>
+      <div class="games__intro">
+        <p class="kicker">{t('games.kicker')}</p>
+        <h2 class="title-l" data-split>{t('games.title')}</h2>
+        <p class="games__hint muted" aria-hidden="true">{t('games.drag')} <span>→</span></p>
+      </div>
+      {games.map((g, i) => (
+        <article class="gcard" data-hcard style={`--c:${g.accent};--c2:${g.accent2};--gbg:${g.bg}`}>
+          <a href={gamePath(lang, g.slug)} class="gcard__link" data-tilt data-cursor-text={t('games.see')}>
+            <div class="gcard__inner" data-tilt-inner>
+              <div class="gcard__media" data-parallax-scene>
+                <div class="gcard__mediaInner" data-hcard-media>
+                  {g.cover ? (
+                    <img src={url(g.shots[0]?.src ?? g.cover)} alt="" loading="lazy" />
+                  ) : (
+                    <GameArt art={g.art!} />
+                  )}
+                </div>
+                <div class="gcard__glare" data-glare></div>
+              </div>
+              <div class="gcard__body">
+                <span class="gcard__num">0{i + 1}</span>
+                <div class="gcard__text">
+                  <h3 class="gcard__title">{g.title[lang]}</h3>
+                  <p class="gcard__tagline">{g.tagline[lang]}</p>
+                </div>
+                <ul class="gcard__chips">
+                  <li>{g.genre[lang]}</li>
+                  <li class="is-status">{g.status[lang]}</li>
+                </ul>
+              </div>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <div class="games__bar"><i data-hscroll-bar></i></div>
+  </section>
+
+  <!-- ===== Le studio ===== -->
+  <section class="studio section" id="studio">
+    <div class="wrap">
+      <p class="kicker" data-reveal>{t('studio.kicker')}</p>
+      <p class="studio__text" data-scrub-words>{t('studio.text')}</p>
+      <dl class="studio__stats">
+        <div data-reveal><dt><span data-count="3">3</span></dt><dd>{t('studio.stat1')}</dd></div>
+        <div data-reveal data-delay="0.1"><dt><span data-count="2">2</span></dt><dd>{t('studio.stat2')}</dd></div>
+        <div data-reveal data-delay="0.2"><dt><span data-count="2">2</span></dt><dd>{t('studio.stat3')}</dd></div>
+      </dl>
+    </div>
+    <div class="studio__glow" aria-hidden="true"></div>
+  </section>
+
+  {intros.length > 0 && (
+    <section class="intros section">
+      <div class="wrap">
+        <p class="kicker" data-reveal>{t('intro.kicker')}</p>
+        <h2 class="title-l" data-split>{t('intro.title')}</h2>
+        <p class="muted intros__lead" data-reveal>{t('intro.text')}</p>
+        <div class="intros__grid">
+          {intros.map((v, i) => (
+            <figure class="intros__item" data-reveal="clip" data-delay={String(i * 0.15)}>
+              <video src={url(`/videos/intros/${v.file}.mp4`)} muted loop playsinline preload="metadata" data-autoplay controls></video>
+              <figcaption>{v.label[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ===== Devlog ===== -->
+  <section class="news section">
+    <div class="wrap">
+      <div class="news__head">
+        <div>
+          <p class="kicker" data-reveal>{t('devlog.kicker')}</p>
+          <h2 class="title-l" data-split>{t('devlog.title')}</h2>
+        </div>
+        <a class="btn" href={devlogPath(lang)} data-magnetic>{t('devlog.all')}<Fragment set:html={arrow} /></a>
+      </div>
+      <div class="news__grid">
+        {posts.map((p, i) => <PostCard post={p} lang={lang} index={i} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Haut de page */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+  .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); padding-top: 120px; padding-bottom: 120px; }
+  .hero__glasses { position: absolute; right: 0; top: 0.14em; width: 0.95em; z-index: 1; color: var(--accent); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  .hero__title { position: relative; font-weight: 900; font-size: min(15.5vw, 280px); line-height: 0.82; letter-spacing: -0.045em; display: grid; }
+  .hero__row { display: flex; }
+  .hero__row--2 { padding-left: 0.35em; }
+  .hero__row--2 .hero__l { background: linear-gradient(100deg, var(--accent) 0%, #ff8fa3 30%, var(--accent-2) 60%, var(--accent) 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear infinite; }
+  .hero__row--2 .hero__clip:nth-child(2) .hero__l { animation-delay: -0.6s; } .hero__row--2 .hero__clip:nth-child(3) .hero__l { animation-delay: -1.2s; } .hero__row--2 .hero__clip:nth-child(4) .hero__l { animation-delay: -1.8s; } .hero__row--2 .hero__clip:nth-child(5) .hero__l { animation-delay: -2.4s; }
+  @keyframes sheen { to { background-position: 300% 0; } }
+  .hero__clip { display: inline-block; overflow: hidden; padding: 0.04em 0.01em; }
+  .hero__l { display: inline-block; }
+  .hero__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .hero__line { max-width: 460px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); }
+  .hero__scroll { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; z-index: 1; display: grid; justify-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+  .hero__scroll i { width: 1px; height: 48px; background: linear-gradient(var(--text), transparent); animation: drip 2s var(--ease) infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* Bandeau */
+  .ticker { border-block: 1px solid var(--line); padding-block: 22px; background: var(--bg); position: relative; z-index: 2; }
+  .ticker .marquee__track { font: 800 clamp(28px, 4vw, 56px)/1 var(--font-display); gap: 0.5em; padding-right: 0.5em; }
+  .ticker :global(.ticker__g) { width: 1.4em; color: var(--muted); opacity: 0.6; }
+
+  /* Jeux */
+  .games { position: relative; overflow: hidden; background: var(--bg); }
+  .games__track { display: flex; gap: clamp(24px, 3vw, 48px); padding: clamp(96px, 12vh, 140px) var(--pad); width: max-content; align-items: center; min-height: 100svh; }
+  .games__intro { width: min(520px, 80vw); flex-shrink: 0; display: grid; gap: 24px; }
+  .games__hint span { display: inline-block; animation: nudge 1.6s var(--ease) infinite; }
+  @keyframes nudge { 50% { transform: translateX(8px); } }
+  .gcard { flex-shrink: 0; width: min(68vw, 1040px); }
+  .gcard__link { display: block; }
+  .gcard__inner { position: relative; border-radius: calc(var(--radius) + 6px); background: var(--gbg); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); overflow: hidden; transform-style: preserve-3d; transition: border-color 0.5s; }
+  .gcard__link:hover .gcard__inner { border-color: var(--c); }
+  .gcard__media { position: relative; aspect-ratio: 16 / 9; height: min(56svh, 600px); width: 100%; overflow: hidden; }
+  .gcard__mediaInner { position: absolute; inset: 0 -14%; }
+  .gcard__mediaInner img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter 1s; filter: saturate(0.9); }
+  .gcard__link:hover .gcard__mediaInner img { transform: scale(1.05); filter: saturate(1.1); }
+  .gcard__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, var(--gbg)); pointer-events: none; }
+  .gcard__glare { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .gcard__body { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 24px; padding: 0 clamp(22px, 3vw, 40px) clamp(22px, 3vw, 36px); margin-top: -64px; z-index: 2; }
+  .gcard__num { font: 800 14px/1 var(--font-display); color: var(--c); padding-bottom: 8px; }
+  .gcard__title { font-size: clamp(30px, 4vw, 64px); transition: color 0.4s; }
+  .gcard__link:hover .gcard__title { color: var(--c); }
+  .gcard__tagline { color: var(--muted); margin-top: 10px; max-width: 520px; }
+  .gcard__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .gcard__chips li { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, transparent); white-space: nowrap; }
+  .gcard__chips .is-status { border-color: color-mix(in srgb, var(--c) 60%, transparent); color: var(--c); }
+  .games__bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; height: 1px; background: var(--line); }
+  .games__bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); }
+  @media (max-width: 899px) {
+    .games__track { flex-direction: column; width: auto; align-items: stretch; min-height: 0; padding-block: 96px; }
+    .games__intro { width: auto; }
+    .games__hint, .games__bar { display: none; }
+    .gcard { width: 100%; }
+    .gcard__media { height: auto; }
+    .gcard__mediaInner { inset: 0; }
+    .gcard__body { grid-template-columns: 1fr; margin-top: -32px; }
+    .gcard__num { display: none; }
+    .gcard__chips { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  }
+
+  /* Studio */
+  .studio { overflow: hidden; }
+  .studio__text { margin-top: 32px; font: 700 clamp(28px, 4.2vw, 64px)/1.15 var(--font-display); letter-spacing: -0.02em; max-width: 1200px; }
+  .studio__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: clamp(64px, 8vw, 120px) 0 0; }
+  .studio__stats div { border-top: 1px solid var(--line); padding-top: 24px; }
+  .studio__stats dt { font: 900 clamp(64px, 9vw, 140px)/1 var(--font-display); background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .studio__stats dd { margin: 12px 0 0; color: var(--muted); }
+  .studio__glow { position: absolute; width: 60vw; height: 60vw; right: -20vw; top: 10%; background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 65%); pointer-events: none; z-index: -1; }
+  @media (max-width: 700px) { .studio__stats { grid-template-columns: 1fr; } }
+
+  /* Intros */
+  .intros__lead { margin-top: 16px; max-width: 520px; }
+  .intros__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; margin-top: 56px; }
+  .intros__item { margin: 0; display: grid; gap: 14px; }
+  .intros__item video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #000; border: 1px solid var(--line); }
+  .intros__item figcaption { font-weight: 600; }
+
+  /* Devlog */
+  .news { border-top: 1px solid var(--line); }
+  .news__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px; }
+  .news__head > div { display: grid; gap: 20px; }
+  .news__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 32px; }
+</style>

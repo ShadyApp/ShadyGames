@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, type Post } from '../data/devlog';
+import { games } from '../data/games';
+import { devlogPath, formatDate, gamePath, url, useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const hasTranslation = (await getPosts(other)).some((p) => p.slug === post.slug);
+const alt = hasTranslation ? devlogPath(other, post.slug) : devlogPath(other);
+const game = games.find((g) => g.slug === post.data.game);
+const { Content } = await render(post);
+const theme = game ? { accent: game.accent, 'accent-2': game.accent2 } : undefined;
+---
+<Base lang={lang} alt={alt} title={post.data.title} description={post.data.summary} image={post.data.cover} theme={theme}>
+  <article class="art wrap">
+    <a class="art__back" href={devlogPath(lang)} data-hover>← {t('devlog.back')}</a>
+    <div class="art__meta" data-reveal>
+      <span class="art__tag">{t(post.data.tag === 'news' ? 'tag.news' : 'tag.devlog')}</span>
+      {game && <a href={gamePath(lang, game.slug)} data-hover>{game.title[lang]}</a>}
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+    </div>
+    <h1 class="art__title" data-split>{post.data.title}</h1>
+    <p class="art__sum" data-reveal data-delay="0.15">{post.data.summary}</p>
+    {post.data.cover && (
+      <div class="art__cover" data-reveal="clip"><img src={url(post.data.cover)} alt="" data-parallax /></div>
+    )}
+    <div class="prose" data-reveal>
+      <Content />
+    </div>
+  </article>
+</Base>
+<style>
+  .art { max-width: 920px; padding-top: clamp(140px, 16vw, 200px); padding-bottom: clamp(96px, 12vw, 160px); display: grid; gap: 24px; }
+  .art__back { justify-self: start; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .art__back:hover { color: var(--text); }
+  .art__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin-top: 24px; }
+  .art__meta a { color: var(--accent-2); }
+  .art__tag { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; align-self: center; }
+  .art__title { font-size: clamp(36px, 6vw, 80px); }
+  .art__sum { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); }
+  .art__cover { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; margin-block: 24px; }
+  .art__cover img { width: 100%; height: 116%; object-fit: cover; }
+  .prose { font-size: 19px; line-height: 1.75; max-width: 700px; }
+  .prose :global(p) { margin: 0 0 1.2em; }
+  .prose :global(h2) { font-size: 30px; margin: 1.6em 0 0.6em; }
+  .prose :global(h3) { font-size: 23px; margin: 1.4em 0 0.5em; }
+  .prose :global(a) { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(ul) { padding-left: 1.2em; margin: 0 0 1.2em; }
+  .prose :global(li) { margin-bottom: 0.5em; }
+  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(img) { border-radius: 16px; margin-block: 1.5em; }
+  .prose :global(blockquote) { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--accent); color: var(--muted); }
+</style>
