@@ -9,7 +9,7 @@ export const site = {
     { label: 'YouTube', href: '' },
     { label: 'TikTok', href: '' },
     { label: 'X', href: '' },
-    { label: 'itch.io', href: '' },
+    { label: 'itch.io', href: 'https://shady-games1.itch.io' },
     { label: 'Steam', href: '' },
   ],
 };

@@ -118,7 +118,9 @@ export const games: Game[] = [
       ],
     },
     shots: [],
-    links: [],
+    links: [
+      { label: { fr: 'Jouer gratuitement sur itch.io', en: 'Play for free on itch.io' }, href: 'https://shady-games1.itch.io/esport-manager' },
+    ],
   },
   {
     slug: 'la-troupe-des-cendres',
