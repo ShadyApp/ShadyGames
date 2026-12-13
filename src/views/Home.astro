@@ -122,7 +122,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         <div class="intros__grid">
           {intros.map((v, i) => (
             <figure class="intros__item" data-reveal="clip" data-delay={String(i * 0.15)}>
-              <video src={url(`/videos/intros/${v.file}.mp4`)} muted loop playsinline preload="metadata" data-autoplay controls></video>
+              <video src={url(`/videos/intros/${v.file}.mp4`)} poster={url(`/videos/intros/${v.file}.jpg`)} muted loop playsinline preload="metadata" data-autoplay controls></video>
               <figcaption>{v.label[lang]}</figcaption>
             </figure>
           ))}
