@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initHeroGL } from './hero-gl';
+import './fun';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -18,6 +19,7 @@ if (!reduced) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  (window as unknown as { __lenis: Lenis }).__lenis = lenis;
 }
 const scrollTo_ = (y: number) => window.scrollTo({ top: y, behavior: 'smooth' });
 

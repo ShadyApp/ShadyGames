@@ -21,6 +21,9 @@ export interface Game {
   bg: string; // fond de sa page
   art?: 'aedilis' | 'esport';
   cover?: string;
+  effect?: 'embers' | 'dust' | 'ticker'; // effet animé en haut de la page du jeu
+  free?: boolean; // jeu gratuit (pour Google)
+  heroVideo?: string; // vidéo en boucle en haut de la page du jeu (mp4 léger, sans son)
   tagline: L10n<string>;
   pitch: L10n<string[]>;
   genre: L10n<string>;
@@ -42,6 +45,7 @@ export const games: Game[] = [
     accent2: '#d9572b',
     bg: '#120c08',
     art: 'aedilis',
+    effect: 'dust',
     tagline: {
       fr: 'Bâtissez une cité romaine, du premier marché au Colisée.',
       en: 'Build a Roman city, from the first market to the Colosseum.',
@@ -85,6 +89,7 @@ export const games: Game[] = [
     accent2: '#ff4a6b',
     bg: '#060a14',
     art: 'esport',
+    effect: 'ticker',
     tagline: {
       fr: 'Recrutez, entraînez, gagnez. Menez votre équipe jusqu’au Mondial.',
       en: 'Scout, train, win. Lead your team all the way to the Worlds.',
@@ -103,6 +108,7 @@ export const games: Game[] = [
     engine: 'Godot 4',
     platforms: { fr: 'PC (itch.io)', en: 'PC (itch.io)' },
     status: { fr: 'Gratuit sur itch.io', en: 'Free on itch.io' },
+    free: true,
     features: {
       fr: [
         { title: 'Plusieurs disciplines', text: 'MOBA, FPS et jeux de combat, chacun avec ses règles et ses stars.' },
@@ -130,6 +136,7 @@ export const games: Game[] = [
     accent2: '#a97cff',
     bg: '#140f18',
     cover: '/images/troupe/couverture.webp',
+    effect: 'embers',
     tagline: {
       fr: 'Son village réduit en cendres, Aubin fonde une troupe de mercenaires.',
       en: 'His village burnt to ashes, Aubin founds a band of mercenaries.',

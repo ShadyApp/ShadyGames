@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GameArt from '../components/GameArt.astro';
 import PostCard from '../components/PostCard.astro';
+import Community from '../components/Community.astro';
 import { getGame, nextGame } from '../data/games';
 import { getPosts } from '../data/devlog';
 import { devlogPath, gamePath, home, url, useT, type Lang } from '../i18n';
@@ -15,6 +16,28 @@ const posts = (await getPosts(lang)).filter((p) => p.data.game === slug).slice(0
 const alt = gamePath(lang === 'fr' ? 'en' : 'fr', slug);
 const heroImg = g.cover ? (g.shots[0]?.src ?? g.cover) : null;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: g.title[lang],
+  description: g.tagline[lang],
+  genre: g.genre[lang],
+  gamePlatform: g.platforms[lang],
+  inLanguage: lang,
+  url: new URL(gamePath(lang, g.slug), Astro.site).href,
+  ...(heroImg ? { image: new URL(url(heroImg), Astro.site).href } : {}),
+  author: { '@type': 'Organization', name: 'Shady Games' },
+  ...(g.free && g.links[0] ? { offers: { '@type': 'Offer', url: g.links[0].href, price: 0, priceCurrency: 'EUR' } } : {}),
+};
+// Matchs fictifs pour le bandeau "LIVE" d'Esport Manager
+const ticker = [
+  { a: 'NOVA', b: 'KRAKEN', sa: 2, sb: 1, tag: lang === 'fr' ? 'Finale' : 'Final' },
+  { a: 'VIPERS', b: 'ORBIT', sa: 13, sb: 11, tag: 'Map 3' },
+  { a: 'SHADY', b: 'GHOSTS', sa: 1, sb: 0, tag: 'Bo3' },
+  { a: 'TITANS', b: 'NEON', sa: 0, sb: 2, tag: lang === 'fr' ? 'Demi' : 'Semi' },
+  { a: 'LYNX', b: 'PHOENIX', sa: 16, sb: 14, tag: 'OT' },
+  { a: 'BLAZE', b: 'ECHO', sa: 3, sb: 2, tag: 'Bo5' },
+];
 const facts = [
   { k: t('game.genre'), v: g.genre[lang] },
   { k: t('game.engine'), v: g.engine },
@@ -29,11 +52,18 @@ const facts = [
   description={g.tagline[lang]}
   image={heroImg ?? '/og.jpg'}
   theme={{ accent: g.accent, 'accent-2': g.accent2, bg: g.bg }}
+  jsonLd={jsonLd}
 >
   <section class="ghero" data-parallax-scene>
     <div class="ghero__media">
       <div class="ghero__mediaInner" data-parallax>
-        {heroImg ? <img src={url(heroImg)} alt="" fetchpriority="high" /> : <GameArt art={g.art!} />}
+        {g.heroVideo ? (
+          <video src={url(g.heroVideo)} poster={heroImg ? url(heroImg) : undefined} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        ) : heroImg ? (
+          <img src={url(heroImg)} alt="" fetchpriority="high" />
+        ) : (
+          <GameArt art={g.art!} />
+        )}
       </div>
     </div>
     <div class="ghero__inner wrap">
@@ -42,7 +72,22 @@ const facts = [
       <h1 class="ghero__title title-xl" data-split>{g.title[lang]}</h1>
       <p class="ghero__tagline" data-reveal data-delay="0.2">{g.tagline[lang]}</p>
     </div>
+    {(g.effect === 'embers' || g.effect === 'dust') && <canvas class="ghero__fx" data-particles={g.effect} aria-hidden="true"></canvas>}
     <div class="ghero__mono" aria-hidden="true">{g.short}</div>
+    {g.effect === 'ticker' && (
+      <div class="live" aria-hidden="true">
+        <span class="live__badge"><i></i>LIVE</span>
+        <div class="live__track">
+          {[0, 1].map(() => (
+            <div class="live__row">
+              {ticker.map((m) => (
+                <span class="live__m"><b>{m.a}</b><em>{m.sa}<small>–</small>{m.sb}</em><b>{m.b}</b><span class="live__tag">{m.tag}</span></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
 
   <section class="facts">
@@ -132,6 +177,8 @@ const facts = [
     </section>
   )}
 
+  <Community lang={lang} />
+
   <a class="next" href={gamePath(lang, next.slug)} style={`--n:${next.accent}`} data-cursor-text={t('games.see')}>
     <span class="next__k">{t('game.next')}</span>
     <span class="next__t">{next.title[lang]}</span>
@@ -149,7 +196,7 @@ const facts = [
   .ghero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
   .ghero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   .ghero__mediaInner { position: absolute; inset: -10% 0; }
-  .ghero__mediaInner img { width: 100%; height: 100%; object-fit: cover; }
+  .ghero__mediaInner img, .ghero__mediaInner video { width: 100%; height: 100%; object-fit: cover; }
   .ghero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent) 0%, transparent 30%, color-mix(in srgb, var(--bg) 82%, transparent) 72%, var(--bg) 100%), linear-gradient(90deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 60%); }
   .ghero__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 140px; padding-bottom: clamp(56px, 8vw, 110px); }
   .ghero__back { justify-self: start; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); background: color-mix(in srgb, var(--bg) 50%, transparent); backdrop-filter: blur(8px); position: absolute; top: 104px; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); z-index: 2; }
@@ -157,6 +204,22 @@ const facts = [
   .ghero__tagline { font-size: clamp(18px, 1.8vw, 24px); max-width: 640px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
   .ghero__mono { position: absolute; right: var(--pad); bottom: 30px; font: 900 clamp(80px, 16vw, 260px)/0.8 var(--font-display); color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 45%, transparent), transparent 90%); -webkit-background-clip: text; background-clip: text; pointer-events: none; z-index: -1; }
   @media (max-width: 700px) { .ghero__mono { display: none; } }
+  .ghero__fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: screen; }
+  .live { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 0; height: 44px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); overflow: hidden; z-index: 1; font: 600 13px/1 var(--font-body); letter-spacing: 0.04em; }
+  .live__badge { flex: none; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 18px; background: var(--pink, #ff4a6b); color: #fff; font: 800 12px/1 var(--font-display); letter-spacing: 0.12em; position: relative; z-index: 1; }
+  .live__badge i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: live-dot 1.2s ease-in-out infinite; }
+  .live__track { display: flex; width: max-content; animation: live-scroll 38s linear infinite; }
+  .live__row { display: flex; }
+  .live__m { display: inline-flex; align-items: center; gap: 10px; padding: 0 28px; white-space: nowrap; border-right: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+  .live__m b { font-weight: 700; }
+  .live__m em { font: 800 15px/1 var(--font-display); font-style: normal; color: var(--accent); display: inline-flex; gap: 6px; }
+  .live__m small { opacity: 0.5; font-size: 12px; }
+  .live__tag { font-size: 11px; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  @keyframes live-scroll { to { transform: translateX(-50%); } }
+  @keyframes live-dot { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .live__track, .live__badge i { animation: none; } }
+  .ghero:has(.live) .ghero__inner { padding-bottom: calc(clamp(56px, 8vw, 110px) + 44px); }
+  .ghero:has(.live) .ghero__mono { bottom: 74px; }
 
   .facts { border-block: 1px solid var(--line); }
   .facts__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; }

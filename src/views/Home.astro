@@ -6,7 +6,9 @@ import HeroCanvas from '../components/HeroCanvas.astro';
 import Glasses from '../components/Glasses.astro';
 import GameArt from '../components/GameArt.astro';
 import PostCard from '../components/PostCard.astro';
+import Community from '../components/Community.astro';
 import { games } from '../data/games';
+import { activeSocials } from '../data/site';
 import { getPosts } from '../data/devlog';
 import { devlogPath, gamePath, home, url, useT, type Lang } from '../i18n';
 
@@ -22,9 +24,17 @@ const intros = [
   { file: 'lunettes', label: { fr: 'Les lunettes', en: 'The shades' } },
 ].filter((i) => fs.existsSync(path.join(process.cwd(), 'public/videos/intros', `${i.file}.mp4`)));
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Shady Games',
+  url: new URL(home(lang), Astro.site).href,
+  logo: new URL(url('/presskit/shady-games-lunettes.png'), Astro.site).href,
+  sameAs: activeSocials.map((s) => s.href),
+};
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
-<Base lang={lang} alt={alt} preloader>
+<Base lang={lang} alt={alt} preloader jsonLd={jsonLd}>
   <!-- ===== Haut de page ===== -->
   <section class="hero" data-hero>
     <HeroCanvas />
@@ -146,6 +156,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </div>
     </div>
   </section>
+  <Community lang={lang} />
 </Base>
 
 <style>

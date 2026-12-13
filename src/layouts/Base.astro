@@ -9,7 +9,9 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Preloader from '../components/Preloader.astro';
-import { useT, url, type Lang } from '../i18n';
+import Glasses from '../components/Glasses.astro';
+import { devlogPath, useT, url, type Lang } from '../i18n';
+import { site } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -19,8 +21,9 @@ interface Props {
   image?: string;
   theme?: Record<string, string>; // surcharge des couleurs (pages de jeu)
   preloader?: boolean;
+  jsonLd?: Record<string, unknown>; // données structurées pour Google
 }
-const { lang, title, description, alt, image = '/og.jpg', theme, preloader = false } = Astro.props;
+const { lang, title, description, alt, image = '/og.jpg', theme, preloader = false, jsonLd } = Astro.props;
 const t = useT(lang);
 const fullTitle = title ? `${title} · Shady Games` : 'Shady Games, studio de jeux vidéo indépendant';
 const desc = description ?? t('meta.description');
@@ -49,7 +52,16 @@ const style = theme ? Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="alternate" type="application/rss+xml" title="Shady Games · Devlog" href={new URL(`${devlogPath(lang)}rss.xml`, Astro.site)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {site.goatcounter && <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (sessionStorage.getItem('sg-nav')) document.documentElement.classList.add('is-entering');
+        if (sessionStorage.getItem('sg-shady')) document.documentElement.classList.add('shady-mode');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">{t('a11y.skip')}</a>
@@ -61,6 +73,13 @@ const style = theme ? Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(
     </main>
     <Footer lang={lang} alt={alt} />
     <div class="grain" aria-hidden="true"></div>
+    <div class="curtain" aria-hidden="true" data-curtain><span class="curtain__g"><Glasses id="cur-g" /></span></div>
+    <div class="egg" role="dialog" aria-modal="false" aria-labelledby="egg-t" data-egg hidden>
+      <Glasses id="egg-g" class="egg__g" />
+      <p class="egg__t" id="egg-t">{t('egg.title')}</p>
+      <p class="egg__p">{t('egg.text')}</p>
+      <button class="btn btn--solid" type="button" data-egg-close>{t('egg.close')}</button>
+    </div>
     <div class="cursor" aria-hidden="true" data-cursor>
       <div class="cursor__ring"><span class="cursor__label" data-cursor-label></span></div>
       <div class="cursor__dot"></div>

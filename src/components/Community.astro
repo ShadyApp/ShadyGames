@@ -1,0 +1,53 @@
+---
+import Glasses from './Glasses.astro';
+import { site, hasCommunity } from '../data/site';
+import { useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+{hasCommunity && (
+  <section class="community">
+    <div class="wrap community__inner" data-reveal>
+      <div class="community__text">
+        <p class="kicker">{t('community.kicker')}</p>
+        <h2 class="title-l">{t('community.title')}</h2>
+        <p class="muted">{t('community.text')}</p>
+      </div>
+      <div class="community__actions">
+        {site.discord && (
+          <a class="btn btn--solid community__discord" href={site.discord} target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1A19.8 19.8 0 0 0 6.3 21l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.6ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.2-.9 2.3-2.1 2.3Z"/></svg>
+            {t('community.discord')}
+          </a>
+        )}
+        {site.buttondown && (
+          <form class="community__form" action={`https://buttondown.com/api/emails/embed-subscribe/${site.buttondown}`} method="post" target="_blank">
+            <label class="sr-only" for={`nl-${lang}`}>{t('community.email')}</label>
+            <input id={`nl-${lang}`} type="email" name="email" required placeholder={t('community.email')} autocomplete="email" />
+            <input type="hidden" name="tag" value={lang} />
+            <button class="btn btn--solid" type="submit">{t('community.subscribe')}<Fragment set:html={arrow} /></button>
+            <small class="muted">{t('community.note')}</small>
+          </form>
+        )}
+      </div>
+      <Glasses id="com-g" class="community__glasses" />
+    </div>
+  </section>
+)}
+<style>
+  .community { padding-block: clamp(64px, 9vw, 120px); }
+  .community__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: clamp(40px, 6vw, 80px); border-radius: calc(var(--radius) * 1.5); background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%), var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+  .community__text { display: grid; gap: 20px; }
+  .community__actions { display: grid; gap: 20px; justify-items: start; position: relative; z-index: 1; }
+  .community__discord svg { width: 20px; height: 20px; }
+  .community__form { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+  .community__form input[type='email'] { flex: 1 1 220px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  .community__form input:focus { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .community__form small { flex-basis: 100%; font-size: 13px; }
+  .community :global(.community__glasses) { position: absolute; right: -40px; top: -30px; width: 260px; color: var(--accent); opacity: 0.08; transform: rotate(-12deg); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 860px) { .community__inner { grid-template-columns: 1fr; } }
+</style>

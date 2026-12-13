@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import GameArt from '../components/GameArt.astro';
+import { games } from '../data/games';
+import { site, activeSocials } from '../data/site';
+import { gamePath, presskitPath, url, useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const P = (f: string) => url(`/presskit/${f}`);
+const logos = [
+  { file: 'shady-games-logo-clair.png', label: { fr: 'Logo, texte clair', en: 'Logo, light text' }, bg: '#07060b' },
+  { file: 'shady-games-logo-sombre.png', label: { fr: 'Logo, texte sombre', en: 'Logo, dark text' }, bg: '#f3f1f7' },
+  { file: 'shady-games-logo-fond-nuit.png', label: { fr: 'Logo sur fond nuit', en: 'Logo on night background' }, bg: '#07060b' },
+  { file: 'shady-games-logo-vertical.png', label: { fr: 'Logo vertical', en: 'Stacked logo' }, bg: '#07060b' },
+  { file: 'shady-games-lunettes.svg', label: { fr: 'Les lunettes (SVG)', en: 'The shades (SVG)' }, bg: '#171427' },
+];
+const contact = site.email ? { href: `mailto:${site.email}`, label: site.email } : activeSocials[0] ? { href: activeSocials[0].href, label: activeSocials[0].label } : null;
+const facts = [
+  { k: t('presskit.studio'), v: site.name },
+  { k: t('presskit.founder'), v: site.founder },
+  { k: t('presskit.based'), v: site.basedIn[lang] },
+  { k: t('presskit.founded'), v: site.founded },
+];
+---
+<Base lang={lang} alt={presskitPath(lang === 'fr' ? 'en' : 'fr')} title={t('presskit.title')} description={t('presskit.intro')}>
+  <section class="pk-head wrap">
+    <p class="kicker" data-reveal>{t('presskit.title')}</p>
+    <h1 class="title-xl" data-split>Shady Games</h1>
+    <p class="pk-lead muted" data-reveal data-delay="0.2">{t('presskit.intro')}</p>
+  </section>
+
+  <section class="wrap pk-grid">
+    <aside class="pk-facts" data-reveal>
+      <h2 class="pk-h">{t('presskit.facts')}</h2>
+      <dl>
+        {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+        {contact && <div><dt>{t('presskit.contact')}</dt><dd><a href={contact.href} data-hover>{contact.label}</a></dd></div>}
+        {activeSocials.length > 0 && (
+          <div><dt>Social</dt><dd class="pk-socials">{activeSocials.map((s) => <a href={s.href} target="_blank" rel="noopener" data-hover>{s.label}</a>)}</dd></div>
+        )}
+      </dl>
+    </aside>
+    <div class="pk-about" data-reveal>
+      <h2 class="pk-h">{t('presskit.about')}</h2>
+      <p>{t('studio.text')}</p>
+      <p class="muted pk-usage">{t('presskit.usage')}</p>
+    </div>
+  </section>
+
+  <section class="wrap pk-section">
+    <div class="pk-row">
+      <h2 class="pk-h2" data-split>{t('presskit.logos')}</h2>
+      <a class="btn btn--solid" href={P('shady-games-logos.zip')} download data-magnetic>{t('presskit.logosZip')}</a>
+    </div>
+    <div class="pk-logos">
+      {logos.map((l, i) => (
+        <a class="pk-logo" href={P(l.file)} download data-reveal data-delay={String(i * 0.06)} data-cursor-text="↓">
+          <span class="pk-logo__img" style={`background:${l.bg}`}><img src={P(l.file)} alt={l.label[lang]} loading="lazy" /></span>
+          <span class="pk-logo__label">{l.label[lang]} <small>↓</small></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pk-section">
+    <h2 class="pk-h2" data-split>{t('presskit.games')}</h2>
+    {games.map((g) => (
+      <article class="pk-game" style={`--c:${g.accent}`} data-reveal>
+        <div class="pk-game__head">
+          <div>
+            <h3>{g.title[lang]}</h3>
+            <p class="muted">{g.tagline[lang]}</p>
+          </div>
+          <a class="btn" href={gamePath(lang, g.slug)} data-magnetic>{t('presskit.page')}</a>
+        </div>
+        <dl class="pk-game__facts">
+          <div><dt>{t('game.genre')}</dt><dd>{g.genre[lang]}</dd></div>
+          <div><dt>{t('game.engine')}</dt><dd>{g.engine}</dd></div>
+          <div><dt>{t('game.platforms')}</dt><dd>{g.platforms[lang]}</dd></div>
+          <div><dt>{t('game.status')}</dt><dd>{g.status[lang]}</dd></div>
+          {g.links.map((l) => <div><dt>{lang === 'fr' ? 'Lien' : 'Link'}</dt><dd><a href={l.href} target="_blank" rel="noopener" data-hover>{new URL(l.href).hostname}</a></dd></div>)}
+        </dl>
+        <div class="pk-game__pitch">{g.pitch[lang].map((p) => <p>{p}</p>)}</div>
+        <h4 class="pk-h">{t('presskit.images')}</h4>
+        {g.shots.length > 0 ? (
+          <div class="pk-shots">
+            {(g.cover ? [{ src: g.cover, alt: { fr: 'Couverture', en: 'Cover' } }, ...g.shots] : g.shots).map((s) => (
+              <a href={url(s.src)} download class="pk-shot" data-cursor-text="↓">
+                <img src={url(s.src.includes('couverture') ? s.src : s.src.replace('.webp', '-800.webp'))} alt={s.alt[lang]} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="pk-noshots"><GameArt art={g.art!} /><p>{t('presskit.noImages')}</p></div>
+        )}
+      </article>
+    ))}
+  </section>
+</Base>
+<style>
+  .pk-head { padding-top: clamp(150px, 20vw, 240px); padding-bottom: 56px; display: grid; gap: 24px; }
+  .pk-lead { max-width: 620px; font-size: 19px; }
+  .pk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; padding-bottom: 96px; border-top: 1px solid var(--line); padding-top: 56px; }
+  .pk-h { font: 600 12px/1 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .pk-facts dl { margin: 0; display: grid; gap: 16px; }
+  .pk-facts dt { font-size: 13px; color: var(--muted); }
+  .pk-facts dd { margin: 4px 0 0; font-weight: 600; }
+  .pk-facts a { color: var(--accent-2); }
+  .pk-socials { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .pk-about p { font: 600 clamp(20px, 2vw, 28px)/1.4 var(--font-display); letter-spacing: -0.01em; }
+  .pk-about .pk-usage { font: 400 16px/1.6 var(--font-body); margin-top: 24px; }
+  .pk-section { padding-bottom: clamp(80px, 10vw, 140px); }
+  .pk-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .pk-h2 { font-size: clamp(36px, 5vw, 64px); margin-bottom: 32px; }
+  .pk-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .pk-logo { display: grid; gap: 10px; }
+  .pk-logo__img { aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; padding: 24px; transition: border-color 0.3s; }
+  .pk-logo:hover .pk-logo__img { border-color: var(--accent); }
+  .pk-logo__img img { max-height: 100%; object-fit: contain; }
+  .pk-logo__label { font-size: 14px; font-weight: 600; }
+  .pk-logo__label small { color: var(--accent); }
+  .pk-game { border-top: 1px solid var(--line); padding-block: 48px; display: grid; gap: 24px; }
+  .pk-game__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: start; }
+  .pk-game h3 { font-size: clamp(30px, 4vw, 52px); color: var(--c); margin-bottom: 10px; }
+  .pk-game__facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin: 0; }
+  .pk-game__facts dt { font-size: 12px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .pk-game__facts dd { margin: 4px 0 0; font-weight: 600; }
+  .pk-game__facts a { color: var(--c); }
+  .pk-game__pitch { display: grid; gap: 12px; max-width: 820px; color: var(--muted); }
+  .pk-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .pk-shot { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
+  .pk-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .pk-shot:hover img { transform: scale(1.06); }
+  .pk-noshots { position: relative; aspect-ratio: 21 / 6; border-radius: 16px; overflow: hidden; border: 1px dashed var(--line); }
+  .pk-noshots p { position: absolute; left: 16px; bottom: 12px; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  @media (max-width: 800px) { .pk-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,6 +1,6 @@
 ---
 import Glasses from './Glasses.astro';
-import { home, devlogPath, gamePath, useT, type Lang } from '../i18n';
+import { home, devlogPath, gamePath, presskitPath, useT, type Lang } from '../i18n';
 import { games } from '../data/games';
 import { activeSocials, site } from '../data/site';
 
@@ -25,6 +25,7 @@ const year = new Date().getFullYear();
         <p class="footer__h">Studio</p>
         <a href={`${home(lang)}#studio`} data-hover>{t('nav.studio')}</a>
         <a href={devlogPath(lang)} data-hover>{t('nav.devlog')}</a>
+        <a href={presskitPath(lang)} data-hover>{t('presskit.nav')}</a>
         <a href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} data-hover>{t('lang.switch')}</a>
       </div>
       {activeSocials.length > 0 && (

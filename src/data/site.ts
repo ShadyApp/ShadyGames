@@ -3,7 +3,21 @@
  */
 export const site = {
   name: 'Shady Games',
-  email: '', // ex. 'contact@shadygames.fr'
+  founder: 'Nicolas',
+  basedIn: { fr: 'France', en: 'France' },
+  founded: '2026',
+  email: '', // ex. 'contact@shadygames.fr' : affiché dans le pied de page et le kit presse
+
+  /** Lien d'invitation Discord (ex. 'https://discord.gg/xxxx') : affiche la section « Rejoindre la communauté ». */
+  discord: '',
+  /**
+   * Inscription par e-mail. Avec Buttondown (gratuit) : ton nom d'utilisateur Buttondown,
+   * ex. 'shadygames'. Le formulaire apparaît dans la section communauté.
+   */
+  buttondown: '',
+  /** Statistiques de visite GoatCounter (gratuit) : ton code, ex. 'shadygames' pour shadygames.goatcounter.com */
+  goatcounter: '',
+
   socials: [
     { label: 'Discord', href: '' },
     { label: 'YouTube', href: '' },
@@ -14,4 +28,7 @@ export const site = {
   ],
 };
 
-export const activeSocials = site.socials.filter((s) => s.href);
+export const activeSocials = site.socials
+  .map((s) => (s.label === 'Discord' && !s.href && site.discord ? { ...s, href: site.discord } : s))
+  .filter((s) => s.href);
+export const hasCommunity = !!(site.discord || site.buttondown);

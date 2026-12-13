@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // SITE_URL et SITE_BASE sont fournis par le déploiement (voir .github/workflows/deploy.yml).
 // Avec un nom de domaine à toi : SITE_BASE='/' ; sans : '/ShadyGames/' sur GitHub Pages.
@@ -13,4 +14,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { format: 'directory' },
+  integrations: [
+    sitemap({ filter: (page) => !page.includes('/404') }),
+  ],
 });
