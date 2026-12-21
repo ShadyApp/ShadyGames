@@ -29,31 +29,49 @@ npm run demo
 
 Puis ouvre http://localhost:8080.
 
-## L'installer sur le NAS
+## L'installer sur un NAS UGREEN (UGOS Pro)
 
-Il faut un NAS qui sait faire tourner Docker (Synology avec *Container Manager*, QNAP avec *Container Station*, Unraid, TrueNAS SCALE, ou n'importe quel Linux).
+L'image Docker est construite par GitHub et publiée sur `ghcr.io/shadyapp/shady-dashboard` à chaque modification du dossier `dashboard/` sur `main`. Le NAS la télécharge : il n'y a aucun fichier à copier.
 
-1. **Copie le dossier `dashboard`** sur le NAS, par exemple dans `/volume1/docker/dashboard` sur un Synology.
-2. **Crée le fichier des clés** : copie `.env.example` en `.env` (dans le même dossier) et remplis les lignes dont tu as besoin (voir plus bas). Tu peux d'abord mettre `DEMO=1` pour vérifier que tout marche.
-3. **Lance-le** :
-   - **Synology** : *Container Manager → Projet → Créer*. Nom : `dashboard`, chemin : le dossier copié, source : « Utiliser le docker-compose.yml existant ». Valide, il se construit et démarre tout seul.
-   - **En ligne de commande** (SSH) : `docker compose up -d --build` dans le dossier.
-4. **Ouvre** `http://ADRESSE-DU-NAS:8080`.
+> Les noms des menus peuvent varier un peu selon la version d'UGOS et la langue choisie.
 
-Au premier démarrage, le fichier `data/config.yml` est créé : c'est là que tu choisis tes jeux, tes entités Home Assistant, ta ville, etc. **Après chaque modification de `config.yml` ou de `.env`, redémarre le conteneur** (Synology : *Projet → Action → Redémarrer* ; sinon `docker compose restart`).
+1. **Installe Docker** : *App Center* → *Docker* → *Installer* (si ce n'est pas déjà fait).
+2. **Prépare le dossier** : dans *Fichiers*, ouvre le dossier partagé `docker` (crée-le s'il n'existe pas), puis crée dedans un dossier `dashboard`. Son chemin complet est alors `/volume1/docker/dashboard` (si tes disques sont sur un autre volume, c'est `/volume2/...` : l'appli *Fichiers* l'indique dans les propriétés du dossier).
+3. **Crée le projet** : *Docker* → *Projet* → *Créer*.
+   - Nom : `dashboard`
+   - Chemin de stockage : le dossier `docker/dashboard` créé juste avant
+   - Configuration : colle le contenu de [`docker-compose.yml`](docker-compose.yml). Si ton chemin n'est pas `/volume1/docker/dashboard`, corrige la ligne `volumes`.
+   - Valide avec *Déployer*.
+4. **Ouvre** `http://ADRESSE-DU-NAS:8080` : le tableau de bord s'affiche déjà avec le NAS, la météo, les sites et GitHub.
 
-> Le port 8080 est déjà pris ? Change la ligne `"8080:8080"` en `"8090:8080"` dans `docker-compose.yml`.
+Au premier démarrage, deux fichiers apparaissent dans `docker/dashboard/data` :
 
-### Mettre à jour
+| Fichier | À quoi il sert |
+|---|---|
+| `config.yml` | tes jeux, tes entités Home Assistant, ta ville… |
+| `secrets.env` | les clés secrètes (Steam, itch.io, Home Assistant…) |
 
-Remplace les fichiers du dossier (sauf `data/` et `.env`), puis reconstruis : *Projet → Action → Construire* sur Synology, ou `docker compose up -d --build`.
+Pour les modifier, le plus simple est d'ouvrir le dossier partagé depuis ton PC (Windows : tape `\\ADRESSE-DU-NAS\docker` dans l'explorateur ; Mac : *Finder → Aller → Se connecter au serveur* → `smb://ADRESSE-DU-NAS/docker`) et de les ouvrir avec le Bloc-notes. **Ensuite, redémarre le conteneur** : *Docker* → *Conteneur* → `shady-dashboard` → *Redémarrer*.
+
+Pour voir ce qui se passe (une clé refusée par exemple) : *Docker* → *Conteneur* → `shady-dashboard` → *Journal*. Les erreurs s'affichent aussi en rouge sur la carte concernée.
+
+**Mettre à jour** : dans *Docker* → *Image*, télécharge de nouveau `ghcr.io/shadyapp/shady-dashboard:latest`, puis redémarre le projet. En SSH, c'est `docker compose pull && docker compose up -d` dans `/volume1/docker/dashboard`.
+
+Bon à savoir sur UGREEN :
+- **Home Assistant sur le même NAS** : dans `config.yml`, mets `http://ADRESSE-DU-NAS:8123` et pas `localhost` (le tableau de bord tourne dans son propre conteneur).
+- **Espace disque** : le dossier `data` est sur le volume principal, donc la jauge « Dossier du tableau de bord » montre déjà l'espace libre de ce volume. Renomme-la dans `config.yml` (rubrique `system.disks`) si tu veux, par exemple `Volume 1`.
+- Le port 8080 est déjà pris ? Change `"8080:8080"` en `"8090:8080"` dans la configuration du projet.
+
+## L'installer sur un autre NAS ou un PC
+
+Même principe avec n'importe quel Docker (Synology *Container Manager → Projet*, QNAP *Container Station*, Unraid, TrueNAS SCALE, Linux) : utilise [`docker-compose.yml`](docker-compose.yml) en corrigeant le chemin du dossier `data`, puis `docker compose up -d`. Pour construire l'image toi-même au lieu de la télécharger, remplace la ligne `image:` par `build: .` et lance `docker compose up -d --build` dans ce dossier.
 
 ## Brancher chaque module
 
 ### Steam
 
 1. Dans `config.yml`, rubrique `steam`, ajoute chaque jeu avec son numéro (le nombre dans l'adresse de sa page : `store.steampowered.com/app/`**`123456`**`/...`). Les abonnés, avis et joueurs en ligne s'affichent déjà.
-2. **Ventes et listes de souhaits** : dans Steamworks, *Utilisateurs et autorisations → Gérer les groupes*, crée un groupe **« API financière »** (Financial API Group), puis génère sa clé Web API. Colle-la dans `.env` : `STEAM_FINANCIAL_KEY=...`. Si Steamworks te propose de limiter la clé à certaines adresses IP, mets l'adresse IP publique de ta box.
+2. **Ventes et listes de souhaits** : dans Steamworks, *Utilisateurs et autorisations → Gérer les groupes*, crée un groupe **« API financière »** (Financial API Group), puis génère sa clé Web API. Colle-la dans `secrets.env` : `STEAM_FINANCIAL_KEY=...`. Si Steamworks te propose de limiter la clé à certaines adresses IP, mets l'adresse IP publique de ta box.
 
 Bon à savoir :
 - Au premier lancement, tout l'historique des ventes est récupéré. Les listes de souhaits arrivent jour par jour (60 jours par heure), donc le chiffre « Souhaits en attente » se complète en quelques heures.
@@ -62,7 +80,7 @@ Bon à savoir :
 
 ### itch.io
 
-Sur itch.io : *Paramètres → Clés d'API → Generate new API key*. Colle-la dans `.env` : `ITCH_API_KEY=...`. Tous les jeux du compte apparaissent tout seuls.
+Sur itch.io : *Paramètres → Clés d'API → Generate new API key*. Colle-la dans `secrets.env` : `ITCH_API_KEY=...`. Tous les jeux du compte apparaissent tout seuls.
 
 itch.io ne donne que des totaux : le tableau de bord en garde un relevé par jour. Les chiffres « par jour » (et la part itch.io du graphique des ventes) apparaissent donc **à partir du deuxième jour**, et seulement pour les jours où le NAS était allumé.
 
@@ -79,7 +97,7 @@ L'accès peut mettre jusqu'à 24 h à fonctionner après l'invitation. Google pu
 
 ### Home Assistant
 
-1. Dans Home Assistant : clique sur ton profil (en bas à gauche) → onglet *Sécurité* → *Jetons d'accès longue durée* → *Créer un jeton*. Colle-le dans `.env` : `HA_TOKEN=...`.
+1. Dans Home Assistant : clique sur ton profil (en bas à gauche) → onglet *Sécurité* → *Jetons d'accès longue durée* → *Créer un jeton*. Colle-le dans `secrets.env` : `HA_TOKEN=...`.
 2. Dans `config.yml`, rubrique `homeassistant`, mets l'adresse de Home Assistant et la liste des entités à afficher (leur identifiant se trouve dans *Paramètres → Appareils et services → Entités*).
    - Un **capteur** affiche sa valeur. Ajoute `graph: true` pour sa courbe sur 24 h (pratique pour la consommation électrique).
    - Une **lumière**, une **prise** (`switch`) ou un `input_boolean` devient un bouton qui allume / éteint.
@@ -89,29 +107,29 @@ Seules les entités listées dans `config.yml` peuvent être commandées depuis 
 
 ### Le NAS
 
-Processeur, mémoire et température marchent sans rien faire. Pour les **disques**, monte les volumes du NAS en lecture seule dans `docker-compose.yml` (des exemples y sont), puis liste-les dans `config.yml`, rubrique `system.disks`.
+Processeur, mémoire et température marchent sans rien faire. Le dossier `data` montre déjà l'espace libre de son volume. Pour surveiller d'autres volumes, monte-les en lecture seule dans la configuration du projet (par exemple `- /volume2:/nas/volume2:ro`), puis ajoute-les dans `config.yml`, rubrique `system.disks`.
 
-Pour la **liste des conteneurs Docker**, décommente la ligne `docker.sock` dans `docker-compose.yml` et mets `docker: true` dans `config.yml`. Ce n'est accessible qu'en lecture, mais le serveur tourne alors en administrateur sur les NAS où ce fichier appartient à root (c'est le cas sur Synology).
+Pour la **liste des conteneurs Docker**, décommente la ligne `docker.sock` dans la configuration du projet et mets `docker: true` dans `config.yml`. Attention : même monté en « lecture seule », ce fichier donne au conteneur le contrôle complet de Docker. Le tableau de bord ne fait que lire la liste, mais garde cette option pour un NAS qui n'est pas exposé sur Internet.
 
 ### Les autres
 
 - **Météo** : mets ta ville et ses coordonnées dans `config.yml` (clic droit sur Google Maps → les deux nombres).
 - **Sites en ligne** : ajoute les adresses à surveiller, y compris celles de ta maison (`http://192.168.1.20:8123`).
-- **GitHub** : déjà réglé sur le dépôt du site. S'il est privé, ajoute `GITHUB_TOKEN` dans `.env` (*GitHub → Settings → Developer settings → Fine-grained tokens*, accès en lecture seule à ce dépôt, droits *Contents*, *Metadata* et *Actions* en lecture).
+- **GitHub** : déjà réglé sur le dépôt du site. S'il est privé, ajoute `GITHUB_TOKEN` dans `secrets.env` (*GitHub → Settings → Developer settings → Fine-grained tokens*, accès en lecture seule à ce dépôt, droits *Contents*, *Metadata* et *Actions* en lecture).
 - **Discord** : la fin de ton lien d'invitation permanent (`discord.gg/`**`abcd1234`**).
 - **À venir** : une liste de noms et de dates (`2027-02-01`). Les événements passés disparaissent tout seuls.
 
 ## Sécurité
 
 - Le tableau de bord montre tes revenus et commande ta maison : **ne l'ouvre pas directement sur Internet.**
-- Pour y accéder hors de chez toi, le plus simple est [Tailscale](https://tailscale.com) (gratuit, il existe un paquet pour Synology, QNAP et Unraid), ou le proxy inversé du NAS **avec** un mot de passe : `DASHBOARD_PASSWORD=...` dans `.env`.
-- Le fichier `.env` contient tes clés : ne l'envoie jamais sur GitHub (il est déjà ignoré par Git).
+- Pour y accéder hors de chez toi, le plus simple est [Tailscale](https://tailscale.com) (gratuit, il existe un paquet pour Synology, QNAP et Unraid), ou le proxy inversé du NAS **avec** un mot de passe : `DASHBOARD_PASSWORD=...` dans `secrets.env`.
+- `secrets.env` contient tes clés : ne l'envoie jamais sur GitHub et ne le partage pas.
 
 ## Où sont les choses
 
 | Quoi | Où |
 |---|---|
-| Les clés secrètes | `.env` |
+| Les clés secrètes | `data/secrets.env` (ou `.env` sur un PC) |
 | Les réglages (jeux, entités, ville…) | `data/config.yml` |
 | L'historique (relevés itch.io, ventes, disponibilité des sites) | `data/history.json` : garde-le en sauvegarde |
 | Le serveur, une source par fichier | `server/sources/` |

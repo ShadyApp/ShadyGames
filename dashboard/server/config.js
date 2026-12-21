@@ -5,13 +5,26 @@ import YAML from 'yaml';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Hors Docker (npm start sur un PC), on lit le fichier .env à côté de package.json.
-const envFile = path.join(ROOT, '.env');
-if (fs.existsSync(envFile)) {
-  try { process.loadEnvFile(envFile); } catch { /* .env mal formé : on continue avec l'environnement */ }
-}
-
 export const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
+
+/**
+ * Les clés secrètes peuvent venir de trois endroits (le premier rempli gagne) :
+ * l'environnement du conteneur, le fichier data/secrets.env (le plus simple sur un NAS :
+ * tout est dans le même dossier), ou .env à côté de package.json (sur un PC).
+ */
+function loadEnv(file) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); } catch { return; }
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (!m) continue;
+    const value = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    if (value && !(process.env[m[1]] || '').trim()) process.env[m[1]] = value;
+  }
+}
+loadEnv(path.join(DATA_DIR, 'secrets.env'));
+loadEnv(path.join(ROOT, '.env'));
+
 export const PUBLIC_DIR = path.join(ROOT, 'public');
 export const ROOT_DIR = ROOT;
 
@@ -33,8 +46,15 @@ export function loadConfig() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const file = path.join(DATA_DIR, 'config.yml');
   if (!fs.existsSync(file)) {
-    fs.copyFileSync(path.join(ROOT, 'config.example.yml'), file);
+    fs.writeFileSync(file, fs.readFileSync(path.join(ROOT, 'config.example.yml')));
     console.log(`[config] Premier lancement : ${file} créé à partir de l'exemple.`);
+  }
+  const secretsFile = path.join(DATA_DIR, 'secrets.env');
+  if (!fs.existsSync(secretsFile)) {
+    try {
+      fs.writeFileSync(secretsFile, fs.readFileSync(path.join(ROOT, '.env.example')));
+      console.log(`[config] ${secretsFile} créé : c'est là que vont les clés secrètes.`);
+    } catch { /* exemple absent : pas grave */ }
   }
   let cfg;
   try {

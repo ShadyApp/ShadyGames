@@ -1,18 +1,24 @@
 # Tableau de bord Shady Games : voir README.md pour l'installation sur le NAS.
+#
+# Sur un NAS UGREEN : colle ce fichier dans Docker → Projet → Créer (voir README).
+# Remplace /volume1/docker/dashboard par le chemin de ton dossier s'il est différent.
 services:
   dashboard:
-    build: .
+    image: ghcr.io/shadyapp/shady-dashboard:latest
+    # Pour construire l'image toi-même à partir de ce dossier, remplace la ligne
+    # au-dessus par :  build: .
     container_name: shady-dashboard
     restart: unless-stopped
     ports:
       - "8080:8080"           # le tableau de bord sera sur http://IP-DU-NAS:8080
-    env_file: .env            # les clés secrètes (copie .env.example en .env)
     environment:
       - TZ=Europe/Paris
+      # Facultatif : ton numéro d'utilisateur sur le NAS, pour que les fichiers de data/ soient à toi.
+      # - PUID=1000
+      # - PGID=10
     volumes:
-      - ./data:/data          # réglages (config.yml) et historique, gardés entre les mises à jour
-      # Pour surveiller l'espace disque du NAS, monte ses volumes en lecture seule
-      # (Synology : /volume1 ; QNAP : /share/CACHEDEV1_DATA ; Unraid : /mnt/user) :
-      # - /volume1:/nas/volume1:ro
-      # Pour voir la liste des conteneurs Docker (system.docker: true dans config.yml) :
+      # Réglages (config.yml), clés (secrets.env) et historique : gardés entre les mises à jour.
+      - /volume1/docker/dashboard/data:/data
+      # Liste des conteneurs Docker (system.docker: true dans config.yml). Attention : même en
+      # « :ro », ce fichier donne le contrôle complet de Docker au conteneur. À activer en connaissance de cause.
       # - /var/run/docker.sock:/var/run/docker.sock:ro

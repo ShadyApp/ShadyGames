@@ -1,42 +1,32 @@
 import fs from 'node:fs';
-import path from 'node:path';
 
 /**
- * Dans l'image Docker (DROP_PRIVILEGES=1), le serveur démarre en root juste le temps de
- * donner le dossier data à l'utilisateur « node », puis il abandonne les droits root.
- * Ça évite les erreurs « permission refusée » quand le NAS crée le dossier data en root.
+ * Droits des fichiers dans le dossier data.
+ * - Par défaut, les fichiers créés (config.yml, secrets.env, history.json) sont modifiables
+ *   par tout le monde sur le NAS : tu peux les éditer depuis l'appli Fichiers ou en réseau.
+ * - Avec PUID et PGID (ton numéro d'utilisateur et de groupe sur le NAS), le serveur
+ *   abandonne les droits root et tourne sous ton compte : les fichiers sont alors à toi.
  */
-const NODE_UID = 1000;
-const NODE_GID = 1000;
+process.umask(0o000);
 
-function chownTree(p) {
-  try { fs.chownSync(p, NODE_UID, NODE_GID); } catch { return; }
-  let entries = [];
-  try { entries = fs.readdirSync(p, { withFileTypes: true }); } catch { return; }
-  for (const e of entries) {
-    const full = path.join(p, e.name);
-    if (e.isDirectory()) chownTree(full);
-    else try { fs.chownSync(full, NODE_UID, NODE_GID); } catch { /* fichier en lecture seule */ }
-  }
-}
+const puid = parseInt(process.env.PUID || '', 10);
+const pgid = parseInt(process.env.PGID || process.env.PUID || '', 10);
 
-if (process.env.DROP_PRIVILEGES === '1' && process.getuid?.() === 0) {
+if (Number.isInteger(puid) && process.getuid?.() === 0) {
   const dir = process.env.DATA_DIR || '/data';
-  fs.mkdirSync(dir, { recursive: true });
-  chownTree(dir);
-  const groups = [NODE_GID];
-  let stayRoot = false;
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.chownSync(dir, puid, pgid);
+  } catch { /* dossier déjà à toi */ }
+  const groups = [pgid];
   try {
     // Socket Docker monté : on garde son groupe pour pouvoir lister les conteneurs.
     const st = fs.statSync('/var/run/docker.sock');
-    if (st.gid === 0) stayRoot = true; // réservé à root (fréquent sur Synology)
-    else groups.push(st.gid);
+    if (st.gid !== 0) groups.push(st.gid);
+    else console.log('[droits] docker.sock est réservé à root : la liste des conteneurs restera vide avec PUID.');
   } catch { /* pas de socket Docker */ }
-  if (stayRoot) {
-    console.log('[droits] docker.sock appartient à root : le serveur reste en root pour pouvoir le lire.');
-  } else {
-    process.setgroups(groups);
-    process.setgid(NODE_GID);
-    process.setuid(NODE_UID);
-  }
+  process.setgroups(groups);
+  process.setgid(pgid);
+  process.setuid(puid);
+  console.log(`[droits] Le serveur tourne sous l'utilisateur ${puid}:${pgid}.`);
 }
