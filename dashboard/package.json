@@ -1,0 +1,19 @@
+{
+  "name": "shady-dashboard",
+  "version": "1.0.0",
+  "description": "Tableau de bord du studio pour le NAS : ventes Steam, itch.io, Google Play, Home Assistant et plus.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "DEMO=1 node server/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
+    "yaml": "^2.9.1"
+  }
+}

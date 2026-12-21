@@ -49,6 +49,10 @@ cover: /images/troupe/au-coin-du-feu.webp   # facultatif
 Le texte de l'article, en Markdown.
 ```
 
+## Tableau de bord du studio (sur le NAS)
+
+Le dossier `dashboard/` contient une page à faire tourner sur le NAS : ventes Steam, itch.io et Google Play réunies, Home Assistant, état du NAS et du site, météo… Tout est expliqué dans [`dashboard/README.md`](dashboard/README.md). Il n'est pas mis en ligne avec le site.
+
 ## Mise en ligne
 
 Chaque modification envoyée sur la branche `main` met le site à jour automatiquement (GitHub Pages, voir `.github/workflows/deploy.yml`).

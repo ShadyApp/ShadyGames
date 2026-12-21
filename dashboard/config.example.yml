@@ -1,0 +1,101 @@
+# ============================================================
+#  Tableau de bord Shady Games : réglages
+#  Ce fichier se trouve dans le dossier « data » du tableau de bord.
+#  Après une modification, redémarre le conteneur.
+#
+#  Les clés secrètes (Steam, itch.io, Home Assistant…) ne vont PAS ici :
+#  mets-les dans le fichier .env, à côté de docker-compose.yml.
+#  Un bloc mis en commentaire (avec un # devant) est simplement masqué.
+# ============================================================
+
+title: Shady Games
+# La devise dans laquelle afficher tous les montants (taux du jour de la BCE).
+currency: EUR
+# Fuseau horaire pour les dates du tableau de bord.
+timezone: Europe/Paris
+
+# ---------- Steam ----------
+# Les chiffres publics (avis, joueurs en ligne, abonnés) marchent sans clé.
+# Ventes et listes de souhaits : il faut STEAM_FINANCIAL_KEY dans .env (voir README).
+steam:
+  apps:
+    # Remplace par les vrais numéros (le nombre dans l'adresse de la page Steam :
+    # store.steampowered.com/app/123456/...)
+    # - appid: 123456
+    #   name: Aedilis
+
+# ---------- itch.io ----------
+# Il faut ITCH_API_KEY dans .env. Tous les jeux du compte sont listés tout seuls.
+itch:
+  enabled: true
+
+# ---------- Google Play ----------
+# Il faut un compte de service Google (voir README) déposé dans
+# data/google-service-account.json, et l'adresse du « bucket » de rapports.
+# play:
+#   bucket: pubsite_prod_rev_01234567890123456789
+#   packages:
+#     - id: fr.shadygames.monjeu
+#       name: Mon jeu mobile
+
+# ---------- Home Assistant ----------
+# Il faut HA_TOKEN dans .env (un « jeton d'accès longue durée »).
+# homeassistant:
+#   url: http://192.168.1.20:8123
+#   entities:
+#     - entity: sensor.salon_temperature
+#       name: Salon
+#     - entity: sensor.bureau_temperature
+#       name: Bureau
+#     - entity: sensor.consommation_maison
+#       name: Conso maison
+#       graph: true          # courbe des dernières 24 h
+#     - entity: light.bureau
+#       name: Lumière du bureau   # interrupteur cliquable
+#     - entity: switch.pc_de_dev
+#       name: PC de dev
+#     - entity: scene.mode_stream
+#       name: Mode stream         # bouton qui lance la scène
+
+# ---------- Météo (Open-Meteo, gratuit, sans clé) ----------
+weather:
+  city: Paris
+  latitude: 48.8566
+  longitude: 2.3522
+
+# ---------- Le NAS lui-même ----------
+system:
+  # Les dossiers à surveiller (tels qu'ils sont montés dans le conteneur, voir docker-compose.yml).
+  disks:
+    - path: /data
+      name: Dossier du tableau de bord
+    # - path: /nas/volume1
+    #   name: Volume 1
+  # Liste des conteneurs Docker : décommente la ligne docker.sock dans docker-compose.yml.
+  docker: false
+
+# ---------- Sites à surveiller (en ligne ? temps de réponse ?) ----------
+sites:
+  - name: Site du studio
+    url: https://shadyapp.github.io/ShadyGames/
+  - name: Page itch.io
+    url: https://shady-games1.itch.io
+  # - name: Home Assistant
+  #   url: http://192.168.1.20:8123
+
+# ---------- GitHub (derniers commits et mise en ligne du site) ----------
+# Dépôt privé : ajoute GITHUB_TOKEN dans .env.
+github:
+  repo: ShadyApp/ShadyGames
+
+# ---------- Discord (membres du serveur, via le lien d'invitation) ----------
+# discord:
+#   invite: abcd1234       # la fin du lien discord.gg/abcd1234
+
+# ---------- Compte à rebours ----------
+# Sorties, festivals, salons… Vérifie les dates officielles (Steam Next Fest, etc.).
+countdown:
+  # - name: Démo de La Troupe des Cendres
+  #   date: 2027-02-01
+  # - name: Steam Next Fest
+  #   date: 2027-02-22

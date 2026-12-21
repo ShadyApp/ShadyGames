@@ -1,0 +1,9 @@
+{
+  "name": "Tableau de bord Shady Games",
+  "short_name": "Dashboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07060b",
+  "theme_color": "#07060b",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
