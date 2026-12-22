@@ -14,6 +14,7 @@ const logos = [
   { file: 'shady-games-logo-sombre.png', label: { fr: 'Logo, texte sombre', en: 'Logo, dark text' }, bg: '#f3f1f7' },
   { file: 'shady-games-logo-fond-nuit.png', label: { fr: 'Logo sur fond nuit', en: 'Logo on night background' }, bg: '#07060b' },
   { file: 'shady-games-logo-vertical.png', label: { fr: 'Logo vertical', en: 'Stacked logo' }, bg: '#07060b' },
+  { file: 'shady-games-symbole.svg', label: { fr: 'Symbole (SVG)', en: 'Symbol (SVG)' }, bg: '#07060b' },
   { file: 'shady-games-lunettes.svg', label: { fr: 'Les lunettes (SVG)', en: 'The shades (SVG)' }, bg: '#171427' },
 ];
 const contact = site.email ? { href: `mailto:${site.email}`, label: site.email } : activeSocials[0] ? { href: activeSocials[0].href, label: activeSocials[0].label } : null;
@@ -114,11 +115,11 @@ const facts = [
   .pk-section { padding-bottom: clamp(80px, 10vw, 140px); }
   .pk-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
   .pk-h2 { font-size: clamp(36px, 5vw, 64px); margin-bottom: 32px; }
-  .pk-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-  .pk-logo { display: grid; gap: 10px; }
-  .pk-logo__img { aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; padding: 24px; transition: border-color 0.3s; }
+  .pk-logos { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .pk-logo { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; }
+  .pk-logo__img { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; padding: 24px; transition: border-color 0.3s; }
   .pk-logo:hover .pk-logo__img { border-color: var(--accent); }
-  .pk-logo__img img { max-height: 100%; object-fit: contain; }
+  .pk-logo__img img { position: absolute; inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: contain; }
   .pk-logo__label { font-size: 14px; font-weight: 600; }
   .pk-logo__label small { color: var(--accent); }
   .pk-game { border-top: 1px solid var(--line); padding-block: 48px; display: grid; gap: 24px; }
