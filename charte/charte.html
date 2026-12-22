@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charte graphique Shady</title>
+<meta name="claude:search" content="Charte graphique du studio Shady et de ses trois marques : Shady Games, Shady Props et Shady Apps. On y trouve les logos, les couleurs, les polices, le personnage du vendeur, les règles d'usage et toutes les bannières par plateforme. Page sombre avec trois grands aplats rose, jaune et bleu.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--n:#07060b;--n2:#0e0c16;--n3:#171427;--l:#262138;--t:#f3f1f7;--m:#a7a2b8;--g:#ff4a6b;--p:#ffc21a;--a:#3cc8ff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--n);color:var(--t);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:900}h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}h3{font-size:18px;font-weight:500}
+p{margin:0;max-width:66ch}img,svg{display:block;max-width:100%}code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--m)}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+section{padding-block:clamp(56px,8vw,104px)}section>.w{display:grid;gap:40px}.tete{display:grid;gap:14px}.tete p,.m{color:var(--m)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.trio div{height:clamp(200px,40vw,560px);display:flex;justify-content:center;overflow:hidden}.trio img{height:128%;max-width:none;margin-top:5%}
+.fg{background:var(--g);color:var(--n)}.fp{background:var(--p);color:var(--n)}.fa{background:var(--a);color:var(--n)}
+header .w{padding-block:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end}
+.carte{display:grid;gap:12px;align-content:start}.pave{border-radius:22px;display:grid;place-items:center;padding:36px;min-height:210px;background:var(--n2)}
+.pave.c{background:var(--t)}.pave img{max-height:150px}.fg.pave{background:var(--g)}.fp.pave{background:var(--p)}.fa.pave{background:var(--a)}
+.coul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.coul div{min-height:220px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:14px}.coul b{font:500 16px Unbounded,sans-serif}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px}.gal figure{margin:0;display:grid;gap:8px;align-content:start;grid-column:span 3}.gal .l{grid-column:span 6}.gal .s{grid-column:span 2}
+.gal img{width:100%;border-radius:12px}figcaption{font-size:15px}figcaption code{display:block}
+.sg{background:var(--n2)}ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}
+.non{position:relative}.non svg.x{color:var(--g);position:absolute;right:16px;top:16px;width:24px}
+.tl{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.non.fg svg.x{color:var(--n)}
+@media(max-width:800px){.g3,.g2,header .w{grid-template-columns:minmax(0,1fr)}.coul{grid-template-columns:repeat(2,minmax(0,1fr))}.coul div{min-height:130px}.gal figure,.gal .s{grid-column:span 6}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div class="trio"><div class="fg"><img src="vendeur/shady-games-vendeur-web.webp" alt="Le vendeur Shady Games, manteau ouvert sur des manettes"></div><div class="fp"><img src="vendeur/shady-props-vendeur-web.webp" alt="Le vendeur Shady Props, manteau ouvert sur des objets 3D"></div><div class="fa"><img src="vendeur/shady-apps-vendeur-web.webp" alt="Le vendeur Shady Apps, manteau ouvert sur des téléphones"></div></div>
+<div class="w"><h1>Charte graphique Shady</h1><p>Un vendeur louche, trois marchandises. Les lunettes de l’intro se posent sur ce que chaque marque vend : une manette, une caisse, un téléphone.</p></div></header>
+
+<section class="sg"><div class="w"><div class="tete"><h2>Trois marques, une famille</h2><p>Même mot SHADY, mêmes lunettes. Seuls changent l’objet, la couleur et le second mot.</p></div><div class="g3" id="marques"></div></div></section>
+
+<section><div class="w"><div class="tete"><h2>Versions du logo</h2><p>Chaque version existe en SVG (à préférer) et en PNG transparent, dans <code>logos/</code>.</p></div><div class="g2" id="versions"></div>
+<div class="g2"><div class="carte"><h3>Espace autour</h3><p class="m">Laisse toujours un vide égal à la hauteur du S de SHADY sur les quatre côtés.</p><div class="pave" id="zone"></div></div>
+<div class="carte"><h3>Taille minimum</h3><p class="m">Logo complet : 120 px de large. En dessous, le symbole seul, jusqu’à 24 px.</p><div class="pave"><div class="tl"><img src="logos/shady-games/shady-games-horizontal-couleur-fond-sombre.svg" width="120" alt="Logo à 120 pixels"><img src="logos/shady-games/shady-games-symbole-couleur-fond-sombre.svg" width="48" alt="Symbole à 48 pixels"><img src="logos/shady-games/shady-games-symbole-couleur-fond-sombre.svg" width="32" alt="Symbole à 32 pixels"><img src="logos/shady-games/shady-games-symbole-couleur-fond-sombre.svg" width="24" alt="Symbole à 24 pixels"></div></div></div></div></div></section>
+
+<section style="padding-bottom:0"><div class="w"><div class="tete"><h2>Couleurs</h2><p>Celles du site. Le fond est la nuit par défaut, une seule couleur domine par marque. Sur un aplat rose, jaune ou bleu, le texte est nuit, jamais blanc.</p></div></div><div class="coul" id="coul" style="margin-top:40px"></div></section>
+
+<section><div class="w"><div class="tete"><h2>Typographie</h2><p>Deux polices gratuites, déjà utilisées sur le site.</p></div><div class="g2">
+<div class="carte"><p style="font:900 clamp(36px,5.4vw,68px)/1.05 Unbounded,sans-serif">Unbounded</p><p class="m">Titres et noms de jeux, en graisse 800 ou 900. Jamais pour un paragraphe.</p></div>
+<div class="carte"><p style="font:600 clamp(36px,5.4vw,68px)/1.05 Inter,sans-serif">Inter</p><p class="m">Tout le reste : descriptions, menus, légendes. 400 pour lire, 600 pour insister.</p></div></div></div></section>
+
+<section class="sg"><div class="w g2" style="align-items:center"><div class="carte" style="gap:28px"><div class="tete"><h2>Le vendeur</h2><p>Le personnage de l’intro devient la mascotte. Il porte la couleur de la marque sur le ruban du chapeau et montre sa marchandise dans la doublure.</p></div><ul><li>Il est toujours de face ; on peut le couper sous le col ou à la taille.</li><li>On ne lui enlève jamais ses lunettes ni son chapeau.</li><li>Dans une bannière, il est à droite et le logo à gauche.</li><li>Fichiers transparents en 2400 px dans <code>vendeur/</code>.</li></ul></div><img src="avatars/shady-games-avatar-vendeur-1024.png" alt="Portrait du vendeur" style="border-radius:22px;width:100%"></div></section>
+
+<section><div class="w"><div class="tete"><h2>À ne pas faire</h2></div><div class="g3" id="non"></div></div></section>
+
+<section class="sg"><div class="w"><div class="tete"><h2>Shady Games : Steam et itch.io</h2></div><div class="gal" data-g="games"></div></div></section>
+<section><div class="w"><div class="tete"><h2>Shady Props : Fab</h2></div><div class="gal" data-g="props"></div></div></section>
+<section class="sg"><div class="w"><div class="tete"><h2>Shady Apps : Play Store</h2></div><div class="gal" data-g="apps"></div></div></section>
+<section><div class="w"><div class="tete"><h2>Réseaux sociaux</h2><p>Présentés ici pour Shady Games. Les mêmes fichiers existent pour les trois marques, dans <code>reseaux-sociaux/</code>.</p></div><div class="gal" data-g="reseaux"></div></div></section>
+<section class="sg"><div class="w"><div class="tete"><h2>Photos de profil</h2><p>Le sujet reste entier dans un recadrage rond. Prends la version nuit par défaut, et la même partout.</p></div><div class="gal" data-g="avatars"></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),S='couleur-fond-sombre',lg=(m,s,v)=>`logos/shady-${m}/shady-${m}-${s}-${v}.svg`;
+const M=[['games','Shady Games','Les jeux : Steam, itch.io et le site.'],['props','Shady Props','Les assets 3D vendus sur Fab.'],['apps','Shady Apps','Les applications du Play Store.']];
+$('marques').innerHTML=M.map(([m,n,d])=>`<div class="carte"><div class="pave" style="background:var(--n)"><img src="${lg(m,'vertical',S)}" alt="Logo ${n}" style="max-height:190px"></div><h3>${n}</h3><p class="m">${d}</p></div>`).join('');
+$('versions').innerHTML=[['Couleur, fond sombre : la version principale','',S],['Couleur, fond clair','c','couleur-fond-clair'],['Une couleur, blanc : sur photo ou vidéo','fv','blanc'],['Une couleur, noir : sur un aplat de la marque','fg','noir']].map(([t,c,v],i)=>`<div class="carte"><div class="pave ${c}" ${c=='fv'?'style="background:#3b1d78"':''}><img src="${lg('games','horizontal',v)}" alt="${t}"></div><h3>${t}</h3></div>`).join('');
+$('zone').innerHTML=`<div style="border:1px dashed var(--g);padding:30px"><img src="${lg('games','horizontal',S)}" width="260" alt="Logo avec sa zone de protection" style="outline:1px solid var(--l)"></div>`;
+$('coul').innerHTML=[['Rose','#ff4a6b','Shady Games',1],['Jaune','#ffc21a','Shady Props',1],['Bleu','#3cc8ff','Shady Apps',1],['Violet','#7a3cff','Lumière et lueurs seulement',0],['Nuit','#07060b','Fond',0],['Clair','#f3f1f7','Texte',1]].map(([n,h,u,k])=>`<div style="background:${h};color:${k?'#07060b':'#f3f1f7'}"><b>${n}</b><span>${h.toUpperCase()}</span><span>RVB ${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(' ')}</span><span>${u}</span></div>`).join('');
+const X='<svg class="x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>',L=(v,st)=>`<img src="${lg('games','horizontal',v)}" alt="" width="240" style="${st}">`;
+$('non').innerHTML=[['Étirer ou écraser',L(S,'transform:scale(1.15,.6)'),''],['Changer les couleurs',L(S,'filter:hue-rotate(110deg)'),''],['Pencher le logo',L(S,'transform:rotate(-14deg)'),''],['Poser la version sombre sur du clair',L(S,''),'c'],['Poser la couleur sur la même couleur',L(S,''),'fg'],['Échanger les objets entre marques',`<img src="${lg('apps','symbole',S)}" alt="" style="max-height:80px"><img src="${lg('games','horizontal',S)}" alt="" style="width:150px;height:62px;object-fit:cover;object-position:right">`,'']].map(([t,h,c])=>`<div class="carte"><div class="pave non ${c}" style="${t[1]=='c'?'display:flex;gap:18px;justify-content:center':''}">${X}${h}</div><h3>${t}</h3></div>`).join('');
+const R='reseaux-sociaux/shady-games/',G={
+games:[['steam/evenement-entete-1920x622.jpg','Steam, en-tête d’événement','l'],['steam/page-createur-entete-1500x261.jpg','Steam, page créateur','l'],['steam/evenement-couverture-800x450.jpg','Steam, couverture d’événement'],['itch/fond-de-page-1920x1080.jpg','itch.io, fond de page'],['itch/banniere-page-1920x480.jpg','itch.io, bannière','l'],['itch/couverture-1260x1000.jpg','itch.io, couverture','s'],['steam/logo-184x184.png','Steam, logo','s']],
+props:[['fab/profil-banniere-1920x480.jpg','Bannière du profil','l'],['fab/avatar-512x512.png','Photo de profil','s'],['fab/miniature-asset-cadre-1920x1080.png','Cadre transparent à poser sur les captures d’assets','c']],
+apps:[['play-store/page-developpeur-entete-4096x2304.jpg','En-tête de la page développeur'],['play-store/image-de-presentation-1024x500.jpg','Image de présentation'],['play-store/icone-developpeur-512x512.png','Icône développeur','s']],
+reseaux:[['youtube-banniere-2560x1440.jpg','YouTube'],['discord-banniere-1920x1080.jpg','Discord'],['x-banniere-1500x500.jpg','X','l'],['bluesky-banniere-3000x1000.jpg','Bluesky'],['twitch-banniere-1200x480.jpg','Twitch'],['facebook-couverture-1640x624.jpg','Facebook'],['partage-1200x630.jpg','Image de partage de lien'],['linkedin-banniere-2256x382.jpg','LinkedIn','l'],['instagram-post-1080x1350.jpg','Post Instagram','s'],['story-1080x1920.jpg','Story, TikTok, Short','s']].map(x=>[R+x[0],x[1],x[2]]),
+avatars:M.flatMap(([m,n])=>[['nuit','nuit'],['couleur','couleur'],['vendeur','vendeur']].map(([k,t])=>[`avatars/shady-${m}-avatar-${k}-1024.png`,`${n}, ${t}`,'s r']))};
+document.querySelectorAll('.gal').forEach(e=>e.innerHTML=G[e.dataset.g].map(([f,t,c=''])=>`<figure class="${c=='c'?'':c}"><img src="${f}" alt="${t}" style="${c=='c'?'background:#4a4560':''}${c.includes('r')?'border-radius:50%;max-width:260px':''}"><figcaption>${t}<code>${f}</code></figcaption></figure>`).join(''));
+}</script></body></html>
