@@ -242,6 +242,12 @@ const facts = [
 
   .features { padding-top: 0; }
   .features__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 40px; }
+  /* Cinq blocs : trois puis deux, pour ne pas en laisser un seul sur sa ligne */
+  @media (min-width: 900px) {
+    .features__grid:has(> .feat:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .features__grid:has(> .feat:nth-child(5):last-child) > .feat { grid-column: span 2; }
+    .features__grid:has(> .feat:nth-child(5):last-child) > .feat:nth-child(n + 4) { grid-column: span 3; }
+  }
   .feat__inner { position: relative; height: 100%; padding: 32px; border-radius: var(--radius); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--bg)) 0%, var(--bg) 70%); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); display: grid; gap: 14px; align-content: start; overflow: hidden; }
   .feat__n { font: 800 14px/1 var(--font-display); color: var(--accent); }
   .feat__t { font-size: 24px; line-height: 1.15; }

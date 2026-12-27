@@ -41,9 +41,9 @@ export const games: Game[] = [
     slug: 'aedilis',
     title: { fr: 'Aedilis', en: 'Aedilis' },
     short: 'AE',
-    accent: '#f2b544',
-    accent2: '#d9572b',
-    bg: '#120c08',
+    accent: '#f6bd3f',
+    accent2: '#c0392b',
+    bg: '#1a0b08',
     art: 'aedilis',
     effect: 'dust',
     tagline: {
@@ -53,11 +53,11 @@ export const games: Game[] = [
     pitch: {
       fr: [
         "Dans Aedilis, vous êtes l'édile : le magistrat qui fait vivre la cité. Tracez les rues, installez les marchés, faites venir l'eau et les marchandises, et regardez votre ville s'animer.",
-        'Un city-builder historique dans la lignée des grands classiques du genre, porté par Unreal Engine 5.',
+        'Un city-builder historique dans la lignée des grands classiques du genre, porté par Unreal Engine 5 et dessiné comme une illustration : contours à l’encre, tons de parchemin, toits de terre cuite.',
       ],
       en: [
         'In Aedilis, you are the aedile: the magistrate who keeps the city alive. Lay out the streets, open markets, bring in water and goods, and watch your city come to life.',
-        'A historical city-builder in the tradition of the genre’s great classics, powered by Unreal Engine 5.',
+        'A historical city-builder in the tradition of the genre’s great classics, powered by Unreal Engine 5 and drawn like an illustration: ink outlines, parchment tones, terracotta roofs.',
       ],
     },
     genre: { fr: 'City-builder, Rome antique', en: 'City-builder, Ancient Rome' },
@@ -70,16 +70,18 @@ export const games: Game[] = [
         { title: 'Monuments', text: 'Forum, temples, Colisée : la grandeur de Rome se construit pierre par pierre.' },
         { title: 'Port et commerce', text: 'Les navires apportent ce que vos terres ne produisent pas.' },
         { title: 'Le feu et la pluie', text: 'Incendies à maîtriser, météo changeante : la cité doit tenir bon.' },
+        { title: 'Aux frontières', text: 'Sur le Limes, levez des soldats et bâtissez des murailles pour repousser les barbares.' },
       ],
       en: [
         { title: 'A living city', text: 'Passers-by, carts and merchants fill the streets you lay out.' },
         { title: 'Monuments', text: 'Forum, temples, Colosseum: Rome’s glory is built stone by stone.' },
         { title: 'Harbour and trade', text: 'Ships bring in what your lands cannot produce.' },
         { title: 'Fire and rain', text: 'Fires to contain, changing weather: the city has to hold.' },
+        { title: 'On the frontier', text: 'On the Limes, raise soldiers and build walls to hold back the barbarians.' },
       ],
     },
     shots: [],
-    links: [],
+    links: [{ label: { fr: 'Voir sur Steam', en: 'View on Steam' }, href: 'https://store.steampowered.com/app/5671250' }],
   },
   {
     slug: 'esport-manager',
