@@ -54,9 +54,9 @@ export const games: Game[] = [
     heroVideo: '/videos/aedilis-boucle.mp4',
     logo: '/images/aedilis/logo.png',
     beforeAfter: [
-      { label: { fr: 'Le marché', en: 'The market' }, src: '/images/aedilis/avant-apres-1.webp' },
-      { label: { fr: 'Le Colisée', en: 'The Colosseum' }, src: '/images/aedilis/avant-apres-2.webp' },
-      { label: { fr: 'Le centre de la cité', en: 'The city centre' }, src: '/images/aedilis/avant-apres-3.webp' },
+      { label: { fr: 'Le marché', en: 'The market' }, before: '/images/aedilis/avant-1.webp', after: '/images/aedilis/apres-1.webp' },
+      { label: { fr: 'Le Colisée', en: 'The Colosseum' }, before: '/images/aedilis/avant-2.webp', after: '/images/aedilis/apres-2.webp' },
+      { label: { fr: 'Le centre de la cité', en: 'The city centre' }, before: '/images/aedilis/avant-3.webp', after: '/images/aedilis/apres-3.webp' },
     ],
     effect: 'dust',
     tagline: {

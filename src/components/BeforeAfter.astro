@@ -43,7 +43,7 @@ const srcset = (s: string) => `${url(small(s))} 800w, ${url(s)} 1600w`;
               <img class="ba__img" src={url(small(it.after))} srcset={srcset(it.after)} sizes="(max-width: 1400px) 100vw, 1300px" alt={`${t('ba.after')} : ${it.label[lang]}`} loading="lazy" draggable="false" />
               <img class="ba__img ba__img--before" src={url(small(it.before))} srcset={srcset(it.before)} sizes="(max-width: 1400px) 100vw, 1300px" alt={`${t('ba.before')} : ${it.label[lang]}`} loading="lazy" draggable="false" />
               <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-              <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label={`${t('ba.drag')} (${it.label[lang]})`} data-cursor-text="↔" />
+              <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label={`${t('ba.drag')} (${it.label[lang]})`}  />
             </div>
           ) : (
             <div class="ba__cmp ba__cmp--split" style="--pos: 50%">
