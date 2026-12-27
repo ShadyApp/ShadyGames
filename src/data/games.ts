@@ -42,7 +42,7 @@ export const games: Game[] = [
     title: { fr: 'Aedilis', en: 'Aedilis' },
     short: 'AE',
     accent: '#f6bd3f',
-    accent2: '#c0392b',
+    accent2: '#e2553f',
     bg: '#1a0b08',
     art: 'aedilis',
     effect: 'dust',
