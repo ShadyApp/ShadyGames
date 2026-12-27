@@ -10,6 +10,7 @@ type L10n<T> = Record<Lang, T>;
 export interface Shot {
   src: string; // chemin sous public/, sans le "-800"
   alt: L10n<string>;
+  only?: Lang; // capture montrée seulement dans cette langue (interface du jeu)
 }
 
 export interface Game {
@@ -23,6 +24,7 @@ export interface Game {
   cover?: string;
   effect?: 'embers' | 'dust' | 'ticker'; // effet animé en haut de la page du jeu
   free?: boolean; // jeu gratuit (pour Google)
+  logo?: string; // logo du jeu (PNG transparent), proposé dans le kit presse
   heroVideo?: string; // vidéo en boucle en haut de la page du jeu (mp4 léger, sans son)
   tagline: L10n<string>;
   pitch: L10n<string[]>;
@@ -45,6 +47,9 @@ export const games: Game[] = [
     accent2: '#e2553f',
     bg: '#1a0b08',
     art: 'aedilis',
+    cover: '/images/aedilis/capsule.webp',
+    heroVideo: '/videos/aedilis-boucle.mp4',
+    logo: '/images/aedilis/logo.png',
     effect: 'dust',
     tagline: {
       fr: 'Bâtissez une cité romaine, du premier marché au Colisée.',
@@ -80,7 +85,24 @@ export const games: Game[] = [
         { title: 'On the frontier', text: 'On the Limes, raise soldiers and build walls to hold back the barbarians.' },
       ],
     },
-    shots: [],
+    shots: [
+      { src: '/images/aedilis/ville-panorama.webp', alt: { fr: 'La cité le long du fleuve', en: 'The city along the river' } },
+      { src: '/images/aedilis/marche.webp', alt: { fr: 'Le marché et ses étals', en: 'The market and its stalls' } },
+      { src: '/images/aedilis/colisee-pluie.webp', alt: { fr: 'Le Colisée sous la pluie', en: 'The Colosseum in the rain' } },
+      { src: '/images/aedilis/port.webp', alt: { fr: 'Le port au bord du fleuve', en: 'The river harbour' } },
+      { src: '/images/aedilis/temple.webp', alt: { fr: 'Un temple entre les ateliers', en: 'A temple among the workshops' } },
+      { src: '/images/aedilis/incendie.webp', alt: { fr: 'Une maison en feu', en: 'A house on fire' } },
+      { src: '/images/aedilis/remparts-cavalerie.webp', alt: { fr: 'Les remparts et la cavalerie', en: 'The walls and the cavalry' } },
+      { src: '/images/aedilis/barbares.webp', alt: { fr: 'Les barbares approchent', en: 'The barbarians are coming' } },
+      { src: '/images/aedilis/champs-pluie.webp', alt: { fr: 'Une ferme sous la pluie', en: 'A farm in the rain' } },
+      { src: '/images/aedilis/interface-ville-fr.webp', only: 'fr', alt: { fr: 'Une partie en cours', en: 'A game in progress' } },
+      { src: '/images/aedilis/interface-bilan-fr.webp', only: 'fr', alt: { fr: 'Le bilan de la cité', en: 'The city report' } },
+      { src: '/images/aedilis/interface-commerce-fr.webp', only: 'fr', alt: { fr: 'Le commerce avec Capua', en: 'Trade with Capua' } },
+      { src: '/images/aedilis/interface-ville-en.webp', only: 'en', alt: { fr: 'Une partie en cours', en: 'A game in progress' } },
+      { src: '/images/aedilis/interface-bilan-en.webp', only: 'en', alt: { fr: 'Le bilan de la cité', en: 'The city report' } },
+      { src: '/images/aedilis/interface-commerce-en.webp', only: 'en', alt: { fr: 'Le commerce avec Capua', en: 'Trade with Capua' } },
+      { src: '/images/aedilis/ville-chantier.webp', alt: { fr: 'La cité en plein chantier', en: 'The city under construction' } },
+    ],
     links: [{ label: { fr: 'Voir sur Steam', en: 'View on Steam' }, href: 'https://store.steampowered.com/app/5671250' }],
   },
   {

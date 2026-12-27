@@ -11,6 +11,7 @@ interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
 const t = useT(lang);
 const g = getGame(slug);
+const shots = g.shots.filter((s) => !s.only || s.only === lang);
 const next = nextGame(slug);
 const posts = (await getPosts(lang)).filter((p) => p.data.game === slug).slice(0, 3);
 const alt = gamePath(lang === 'fr' ? 'en' : 'fr', slug);
@@ -148,9 +149,9 @@ const facts = [
   <section class="gallery section">
     <div class="wrap">
       <p class="kicker" data-reveal>{t('game.gallery')}</p>
-      {g.shots.length > 0 ? (
+      {shots.length > 0 ? (
         <div class="gallery__grid">
-          {g.shots.map((s, i) => (
+          {shots.map((s, i) => (
             <a class="shot" href={url(s.src)} data-shot data-alt={s.alt[lang]} data-reveal="clip" data-delay={String((i % 3) * 0.1)} data-cursor-text="+">
               <img src={url(s.src.replace('.webp', '-800.webp'))} srcset={`${url(s.src.replace('.webp', '-800.webp'))} 800w, ${url(s.src)} 1600w`} sizes="(max-width: 700px) 100vw, 50vw" alt={s.alt[lang]} loading="lazy" />
               <span>{s.alt[lang]}</span>
