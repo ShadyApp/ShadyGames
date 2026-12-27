@@ -4,6 +4,7 @@ date: 2026-10-28
 summary: "Marché, Colisée, port, incendie, forum sous la pluie : un premier teaser d'ambiance filmé directement dans le jeu."
 tag: news
 game: aedilis
+cover: /images/aedilis/colisee-pluie.webp
 ---
 
 Aedilis a son premier teaser : 41 secondes d'images filmées directement dans le jeu, sur la carte de Flumen.

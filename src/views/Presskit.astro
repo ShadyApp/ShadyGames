@@ -87,9 +87,9 @@ const facts = [
         <h4 class="pk-h">{t('presskit.images')}</h4>
         {g.shots.length > 0 ? (
           <div class="pk-shots">
-            {(g.cover ? [{ src: g.cover, alt: { fr: 'Couverture', en: 'Cover' } }, ...g.shots] : g.shots).map((s) => (
-              <a href={url(s.src)} download class="pk-shot" data-cursor-text="↓">
-                <img src={url(s.src.includes('couverture') ? s.src : s.src.replace('.webp', '-800.webp'))} alt={s.alt[lang]} loading="lazy" />
+            {[...(g.cover ? [{ src: g.cover, alt: { fr: 'Couverture', en: 'Cover' } }] : []), ...(g.logo ? [{ src: g.logo, alt: { fr: 'Logo', en: 'Logo' } }] : []), ...g.shots].map((s) => (
+              <a href={url(s.src)} download class:list={["pk-shot", { "pk-shot--logo": s.src === g.logo }]} data-cursor-text="↓">
+                <img src={url(s.src === g.cover ? s.src : s.src.replace('.webp', '-800.webp'))} alt={s.alt[lang]} loading="lazy" />
               </a>
             ))}
           </div>
@@ -133,6 +133,8 @@ const facts = [
   .pk-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
   .pk-shot { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
   .pk-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .pk-shot--logo { background: repeating-conic-gradient(#ffffff0d 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+  .pk-shot--logo img { object-fit: contain; padding: 12px; }
   .pk-shot:hover img { transform: scale(1.06); }
   .pk-noshots { position: relative; aspect-ratio: 21 / 6; border-radius: 16px; overflow: hidden; border: 1px dashed var(--line); }
   .pk-noshots p { position: absolute; left: 16px; bottom: 12px; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); }

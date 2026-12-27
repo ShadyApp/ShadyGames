@@ -4,6 +4,7 @@ date: 2026-10-28
 summary: "Market, Colosseum, harbour, fire, the forum in the rain: a first mood teaser captured straight from the game."
 tag: news
 game: aedilis
+cover: /images/aedilis/colisee-pluie.webp
 ---
 
 Aedilis has its first teaser: 41 seconds captured straight from the game, on the Flumen map.
