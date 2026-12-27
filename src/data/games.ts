@@ -12,6 +12,9 @@ export interface Shot {
   alt: L10n<string>;
 }
 
+/** Comparaison avant / après : deux images de même cadrage (before + after), ou une seule déjà coupée en deux (src). */
+export interface BeforeAfterItem { label: L10n<string>; before?: string; after?: string; src?: string }
+
 export interface Game {
   slug: string;
   title: L10n<string>;
@@ -24,7 +27,8 @@ export interface Game {
   effect?: 'embers' | 'dust' | 'ticker'; // effet animé en haut de la page du jeu
   free?: boolean; // jeu gratuit (pour Google)
   logo?: string; // logo du jeu (PNG transparent), proposé dans le kit presse
-  heroVideo?: string; // vidéo en boucle en haut de la page du jeu (mp4 léger, sans son)
+  heroVideo?: string;
+  beforeAfter?: BeforeAfterItem[]; // vidéo en boucle en haut de la page du jeu (mp4 léger, sans son)
   tagline: L10n<string>;
   pitch: L10n<string[]>;
   genre: L10n<string>;
@@ -49,6 +53,11 @@ export const games: Game[] = [
     cover: '/images/aedilis/capsule.webp',
     heroVideo: '/videos/aedilis-boucle.mp4',
     logo: '/images/aedilis/logo.png',
+    beforeAfter: [
+      { label: { fr: 'Le marché', en: 'The market' }, src: '/images/aedilis/avant-apres-1.webp' },
+      { label: { fr: 'Le Colisée', en: 'The Colosseum' }, src: '/images/aedilis/avant-apres-2.webp' },
+      { label: { fr: 'Le centre de la cité', en: 'The city centre' }, src: '/images/aedilis/avant-apres-3.webp' },
+    ],
     effect: 'dust',
     tagline: {
       fr: 'Bâtissez une cité romaine, du premier marché au Colisée.',

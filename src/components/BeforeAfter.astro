@@ -1,0 +1,182 @@
+---
+/**
+ * Comparateur avant / après.
+ * Chaque comparaison a soit deux images séparées (before + after, même cadrage) :
+ * on fait alors glisser la poignée ; soit une seule image déjà coupée en deux (src),
+ * ancien à gauche, nouveau à droite : on l'affiche avec ses étiquettes.
+ */
+import { url, useT, type Lang } from '../i18n';
+import type { BeforeAfterItem } from '../data/games';
+
+interface Props { lang: Lang; items: BeforeAfterItem[] }
+const { lang, items } = Astro.props;
+const t = useT(lang);
+const small = (s: string) => s.replace('.webp', '-800.webp');
+const srcset = (s: string) => `${url(small(s))} 800w, ${url(s)} 1600w`;
+---
+<section class="ba section" data-ba>
+  <div class="wrap">
+    <div class="ba__head">
+      <div>
+        <p class="kicker" data-reveal>{t('ba.kicker')}</p>
+        <h2 class="title-l" data-split>{t('ba.title')}</h2>
+      </div>
+      <p class="ba__intro" data-reveal>{t('ba.text')}</p>
+    </div>
+
+    {items.length > 1 && (
+      <div class="ba__tabs" role="tablist" aria-label={t('ba.kicker')} data-reveal>
+        {items.map((it, i) => (
+          <button type="button" role="tab" class="ba__tab" aria-selected={i === 0 ? 'true' : 'false'} data-ba-tab={i} data-hover>
+            <span class="ba__tabN">0{i + 1}</span>{it.label[lang]}
+          </button>
+        ))}
+        <span class="ba__tabInk" aria-hidden="true"></span>
+      </div>
+    )}
+
+    <div class="ba__stage" data-reveal="clip">
+      {items.map((it, i) => (
+        <figure class="ba__item" data-ba-item={i} aria-hidden={i === 0 ? undefined : 'true'} data-active={i === 0 ? '' : undefined}>
+          {it.before && it.after ? (
+            <div class="ba__cmp" data-ba-cmp style="--pos: 50%">
+              <img class="ba__img" src={url(small(it.after))} srcset={srcset(it.after)} sizes="(max-width: 1400px) 100vw, 1300px" alt={`${t('ba.after')} : ${it.label[lang]}`} loading="lazy" draggable="false" />
+              <img class="ba__img ba__img--before" src={url(small(it.before))} srcset={srcset(it.before)} sizes="(max-width: 1400px) 100vw, 1300px" alt={`${t('ba.before')} : ${it.label[lang]}`} loading="lazy" draggable="false" />
+              <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+              <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label={`${t('ba.drag')} (${it.label[lang]})`} data-cursor-text="↔" />
+            </div>
+          ) : (
+            <div class="ba__cmp ba__cmp--split" style="--pos: 50%">
+              <img class="ba__img" src={url(small(it.src!))} srcset={srcset(it.src!)} sizes="(max-width: 1400px) 100vw, 1300px" alt={`${t('ba.before')} / ${t('ba.after')} : ${it.label[lang]}`} loading="lazy" />
+              <div class="ba__handle ba__handle--static" aria-hidden="true"></div>
+            </div>
+          )}
+          <span class="ba__lbl ba__lbl--l" aria-hidden="true">{t('ba.before')}</span>
+          <span class="ba__lbl ba__lbl--r" aria-hidden="true">{t('ba.after')}</span>
+        </figure>
+      ))}
+    </div>
+    {items.some((it) => it.before && it.after) && <p class="ba__hint" data-reveal>{t('ba.hint')}</p>}
+  </div>
+</section>
+
+<style>
+  .ba__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 48px; align-items: end; }
+  .ba__intro { color: var(--muted); font-size: 17px; line-height: 1.6; }
+  @media (max-width: 900px) { .ba__head { grid-template-columns: minmax(0, 1fr); } }
+
+  .ba__tabs { position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 40px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--text) 4%, transparent); }
+  .ba__tab { position: relative; z-index: 1; display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 999px; font: 600 14px/1 var(--font-body); color: var(--muted); transition: color 0.3s; }
+  .ba__tab[aria-selected='true'] { color: var(--bg); }
+  .ba__tabN { font: 800 11px/1 var(--font-display); opacity: 0.7; }
+  .ba__tabInk { position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform 0.55s var(--ease), width 0.55s var(--ease), height 0.55s var(--ease); }
+  @media (max-width: 600px) { .ba__tabs { border-radius: 26px; } .ba__tab { padding: 10px 14px; font-size: 13px; } }
+
+  .ba__stage { position: relative; margin-top: 24px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 40px 120px -40px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .ba__item { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transform: scale(1.04); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease), visibility 0s 0.6s; }
+  .ba__item[data-active] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s var(--ease), transform 0.9s var(--ease), visibility 0s; }
+  .ba__cmp { position: absolute; inset: 0; user-select: none; }
+  .ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba__img--before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: saturate(0.85); }
+
+  .ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 18px var(--accent), 0 0 2px #000; pointer-events: none; }
+  .ba__knob { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--bg) 55%, transparent); border: 2px solid var(--accent); color: var(--accent); backdrop-filter: blur(8px); transition: scale 0.3s var(--ease), background 0.3s; }
+  .ba__knob svg { width: 24px; height: 24px; }
+  .ba__cmp:hover .ba__knob, .ba__cmp:has(.ba__range:focus-visible) .ba__knob { scale: 1.12; background: var(--accent); color: var(--bg); }
+  .ba__cmp:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  /* image déjà coupée en deux : un reflet doré parcourt la ligne de partage */
+  .ba__handle--static { width: 4px; margin-left: -2px; background: linear-gradient(180deg, transparent, var(--accent) 20%, #fff8 50%, var(--accent) 80%, transparent); background-size: 100% 300%; animation: ba-shine 3.2s ease-in-out infinite; opacity: 0.9; }
+  @keyframes ba-shine { 0% { background-position: 0 100%; } 100% { background-position: 0 -200%; } }
+
+  .ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+  .ba__range::-webkit-slider-thumb { -webkit-appearance: none; width: 60px; height: 100vh; }
+  .ba__range::-moz-range-thumb { width: 60px; height: 100vh; border: 0; }
+
+  .ba__lbl { position: absolute; top: 18px; padding: 8px 14px; border-radius: 999px; font: 800 12px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(8px); pointer-events: none; transition: opacity 0.3s; }
+  .ba__lbl--l { left: 18px; color: var(--text); }
+  .ba__lbl--r { right: 18px; color: var(--accent); }
+  .ba__hint { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+  @media (max-width: 700px) { .ba__knob { width: 42px; height: 42px; } .ba__lbl { top: 10px; padding: 6px 10px; font-size: 10px; } .ba__lbl--l { left: 10px; } .ba__lbl--r { right: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .ba__handle--static { animation: none; } .ba__item { transition: none; } }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const state = new WeakMap<HTMLElement, { v: number }>();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-ba-item]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ba-tab]')];
+    const ink = root.querySelector<HTMLElement>('.ba__tabInk');
+
+    // poignée : le curseur range (invisible) donne la position, au doigt, à la souris et au clavier
+    const setPos = (cmp: HTMLElement, v: number) => {
+      cmp.style.setProperty('--pos', `${v}%`);
+      const l = cmp.parentElement!.querySelector<HTMLElement>('.ba__lbl--l');
+      const r = cmp.parentElement!.querySelector<HTMLElement>('.ba__lbl--r');
+      if (l) l.style.opacity = v < 14 ? '0' : '1';
+      if (r) r.style.opacity = v > 86 ? '0' : '1';
+    };
+    root.querySelectorAll<HTMLElement>('[data-ba-cmp]').forEach((cmp) => {
+      const range = cmp.querySelector<HTMLInputElement>('.ba__range')!;
+      range.addEventListener('input', () => {
+        gsap.killTweensOf(state.get(cmp)!);
+        setPos(cmp, +range.value);
+      });
+      state.set(cmp, { v: 50 });
+    });
+
+    // petit balayage de démonstration quand la comparaison apparaît
+    const sweep = (item: HTMLElement) => {
+      const cmp = item.querySelector<HTMLElement>('[data-ba-cmp]');
+      if (!cmp || reduce) return;
+      const range = cmp.querySelector<HTMLInputElement>('.ba__range')!;
+      const o = state.get(cmp)!;
+      o.v = +range.value;
+      gsap.killTweensOf(o);
+      gsap.timeline({ onUpdate: () => { range.value = String(o.v); setPos(cmp, o.v); } })
+        .to(o, { v: 18, duration: 0.9, ease: 'power3.inOut' })
+        .to(o, { v: 82, duration: 1.2, ease: 'power3.inOut' })
+        .to(o, { v: 50, duration: 0.9, ease: 'power3.inOut' });
+    };
+
+    const moveInk = (i: number) => {
+      const tab = tabs[i];
+      if (!ink || !tab) return;
+      ink.style.width = `${tab.offsetWidth}px`;
+      ink.style.height = `${tab.offsetHeight}px`;
+      ink.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+    };
+
+    const show = (i: number) => {
+      items.forEach((it, j) => {
+        it.toggleAttribute('data-active', i === j);
+        if (i === j) it.removeAttribute('aria-hidden'); else it.setAttribute('aria-hidden', 'true');
+        it.querySelector<HTMLInputElement>('.ba__range')?.toggleAttribute('disabled', i !== j);
+      });
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      moveInk(i);
+      sweep(items[i]);
+    };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    root.querySelector('[role=tablist]')?.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+      const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const n = (cur + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].focus();
+      show(n);
+    });
+    items.forEach((it, j) => j && it.querySelector<HTMLInputElement>('.ba__range')?.setAttribute('disabled', ''));
+    moveInk(0);
+    addEventListener('resize', () => moveInk(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'))));
+    document.fonts?.ready.then(() => moveInk(0));
+
+    ScrollTrigger.create({ trigger: root.querySelector('.ba__stage'), start: 'top 65%', once: true, onEnter: () => sweep(items[0]) });
+  });
+</script>

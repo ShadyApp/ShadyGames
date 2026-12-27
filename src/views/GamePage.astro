@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import GameArt from '../components/GameArt.astro';
 import PostCard from '../components/PostCard.astro';
 import Community from '../components/Community.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { getGame, nextGame } from '../data/games';
 import { getPosts } from '../data/devlog';
 import { devlogPath, gamePath, home, url, useT, type Lang } from '../i18n';
@@ -131,6 +132,8 @@ const facts = [
       </div>
     </div>
   </section>
+
+  {g.beforeAfter && g.beforeAfter.length > 0 && <BeforeAfter lang={lang} items={g.beforeAfter} />}
 
   {g.clips && g.clips.length > 0 && (
     <section class="clips">
