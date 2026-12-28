@@ -103,7 +103,9 @@ export const games: Game[] = [
       { src: '/images/aedilis/champs-pluie.webp', alt: { fr: 'Une ferme sous la pluie', en: 'A farm in the rain' } },
       { src: '/images/aedilis/ville-chantier.webp', alt: { fr: 'La cité en plein chantier', en: 'The city under construction' } },
     ],
-    links: [],
+    links: [
+      { label: { fr: 'Ajouter à ma liste de souhaits sur Steam', en: 'Wishlist on Steam' }, href: 'https://store.steampowered.com/app/5671250/Aedilis/' },
+    ],
   },
   {
     slug: 'esport-manager',

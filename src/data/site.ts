@@ -24,7 +24,7 @@ export const site = {
     { label: 'TikTok', href: '' },
     { label: 'X', href: '' },
     { label: 'itch.io', href: 'https://shady-games1.itch.io' },
-    { label: 'Steam', href: '' },
+    { label: 'Steam', href: 'https://store.steampowered.com/app/5671250/Aedilis/' },
   ],
 };
 
