@@ -16,7 +16,7 @@ export const site = {
    */
   buttondown: '',
   /** Statistiques de visite GoatCounter (gratuit) : ton code, ex. 'shadygames' pour shadygames.goatcounter.com */
-  goatcounter: '',
+  goatcounter: 'shadygames',
 
   socials: [
     { label: 'Discord', href: '' },
