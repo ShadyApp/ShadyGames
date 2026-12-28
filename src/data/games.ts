@@ -113,6 +113,8 @@ export const games: Game[] = [
     accent2: '#ff4a6b',
     bg: '#060a14',
     art: 'esport',
+    cover: '/images/esport/couverture.webp',
+    heroVideo: '/videos/esport-boucle.mp4',
     effect: 'ticker',
     tagline: {
       fr: 'Recrutez, entraînez, gagnez. Menez votre équipe jusqu’au Mondial.',
@@ -147,7 +149,18 @@ export const games: Game[] = [
         { title: 'Scouting', text: 'Player cards, attribute radars and potential estimated by your scouts.' },
       ],
     },
-    shots: [],
+    shots: [
+      { src: '/images/esport/match-combat.webp', alt: { fr: 'Un combo sur les toits de Paris', en: 'A combo on the rooftops of Paris' } },
+      { src: '/images/esport/match-moba.webp', alt: { fr: 'Un match de MOBA en cours', en: 'A MOBA match in progress' } },
+      { src: '/images/esport/match-fps.webp', alt: { fr: 'La carte décisive d’une série FPS', en: 'The deciding map of an FPS series' } },
+      { src: '/images/esport/tableau-de-bord.webp', alt: { fr: 'Le tableau de bord de l’orga', en: 'The organisation’s dashboard' } },
+      { src: '/images/esport/recrutement.webp', alt: { fr: 'Le marché des joueurs', en: 'The player market' } },
+      { src: '/images/esport/fiche-joueur.webp', alt: { fr: 'La fiche d’un joueur', en: 'A player profile' } },
+      { src: '/images/esport/mercato.webp', alt: { fr: 'La fenêtre des transferts', en: 'The transfer window' } },
+      { src: '/images/esport/entrainement.webp', alt: { fr: 'Tactique et entraînement', en: 'Tactics and training' } },
+      { src: '/images/esport/classement.webp', alt: { fr: 'Les classements de mi-saison', en: 'The mid-season standings' } },
+      { src: '/images/esport/menu.webp', alt: { fr: 'La création d’une partie', en: 'Starting a new game' } },
+    ],
     links: [
       { label: { fr: 'Jouer gratuitement sur itch.io', en: 'Play for free on itch.io' }, href: 'https://shady-games1.itch.io/esport-manager' },
     ],
