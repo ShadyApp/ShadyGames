@@ -100,7 +100,7 @@ PLATEFORMES = {
         ('couverture-1260x1000', 1260, 1000, dict(vh=.88, vx=.5, vy=.2, lw=.5, lx=.5, ly=.135, sol=True)),
     ],
     'fab': [
-        ('profil-banniere-1920x480', 1920, 480, dict(vh=1.75, vx=.8, vy=-.1, lw=.36, lx=.36, ly=.5)),
+        ('profil-banniere-1920x540', 1920, 540, dict(vh=1.62, vx=.8, vy=-.1, lw=.36, lx=.36, ly=.5)),
     ],
     'play-store': [
         ('page-developpeur-entete-4096x2304', 4096, 2304, dict(vh=1.02, vx=.71, vy=-.01, lw=.34, lx=.285, ly=.5, sol=True)),
