@@ -28,6 +28,7 @@ export interface Game {
   free?: boolean; // jeu gratuit (pour Google)
   logo?: string; // logo du jeu (PNG transparent), proposé dans le kit presse
   heroVideo?: string;
+  itchEmbed?: string; // numéro du widget itch.io (code « Embed » de la page itch)
   beforeAfter?: BeforeAfterItem[]; // vidéo en boucle en haut de la page du jeu (mp4 léger, sans son)
   tagline: L10n<string>;
   pitch: L10n<string[]>;
@@ -117,6 +118,7 @@ export const games: Game[] = [
     art: 'esport',
     cover: '/images/esport/couverture.webp',
     heroVideo: '/videos/esport-boucle.mp4',
+    itchEmbed: '5477538',
     effect: 'ticker',
     tagline: {
       fr: 'Recrutez, entraînez, gagnez. Menez votre équipe jusqu’au Mondial.',
