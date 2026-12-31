@@ -52,6 +52,7 @@ const style = theme ? Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ShadyGamesfr" />
     <link rel="alternate" type="application/rss+xml" title="Shady Games · Devlog" href={new URL(`${devlogPath(lang)}rss.xml`, Astro.site)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {site.goatcounter && <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}

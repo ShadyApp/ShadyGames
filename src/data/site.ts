@@ -22,7 +22,7 @@ export const site = {
     { label: 'Discord', href: '' },
     { label: 'YouTube', href: '' },
     { label: 'TikTok', href: '' },
-    { label: 'X', href: '' },
+    { label: 'X', href: 'https://x.com/ShadyGamesfr' },
     { label: 'itch.io', href: 'https://shady-games1.itch.io' },
     { label: 'Steam', href: 'https://store.steampowered.com/app/5671250/Aedilis/' },
   ],
